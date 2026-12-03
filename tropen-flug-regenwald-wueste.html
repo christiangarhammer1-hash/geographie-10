@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tropen: Flug vom Regenwald in die Wüste</title>
+<style>
+:root{
+  --paper:#e8edf1; --ink:#13243b; --mut:#56677c; --rule:#c5d1dc;
+  --info:#1f5fbf; --info-bg:#e6effb;
+  --live:#1b7f4b; --live-bg:#e5f4ec;
+  --task:#e4572e; --task-bg:#fdf1ec;
+  --hint:#9a5b00; --hint-bg:#fdf6e4;
+  --srl:#6a4fb3; --srl-bg:#f4f1fa; --bad:#b3261e; --bad-bg:#fdecea;
+  --z-regen:#1e7b3a; --z-feucht:#7cb342; --z-trocken:#c9b23a; --z-dorn:#d9822b; --z-wueste:#e8c27a;
+  --ic-info:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M5 11c6-3 13-3 19 1v27c-6-4-13-4-19-1z' fill='%231f5fbf'/%3E%3Cpath d='M43 11c-6-3-13-3-19 1v27c6-4 13-4 19-1z' fill='%236f9be0'/%3E%3Cg stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 18c3-1 6-1 9 0M10 24c3-1 6-1 9 0M10 30c3-1 6-1 9 0M29 18c3-1 6-1 9 0M29 24c3-1 6-1 9 0M29 30c3-1 6-1 9 0'/%3E%3C/g%3E%3C/svg%3E");
+  --ic-live:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M14 8v29l8-7 6 12 6-3-6-12h11z' fill='%231b7f4b' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cg stroke='%231b7f4b' stroke-width='3' stroke-linecap='round' fill='none'%3E%3Cpath d='M9 6L6 3M16 4V0M7 14H3'/%3E%3C/g%3E%3C/svg%3E");
+  --ic-task:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(45 24 24)'%3E%3Crect x='18' y='4' width='12' height='7' rx='3' fill='%23f28ea0'/%3E%3Crect x='18' y='11' width='12' height='4' fill='%23b8c2cc'/%3E%3Crect x='18' y='15' width='12' height='18' fill='%23e4572e'/%3E%3Cpath d='M18 33h12l-6 11z' fill='%23f6c177'/%3E%3Cpath d='M22 40h4l-2 4z' fill='%2313243b'/%3E%3C/g%3E%3C/svg%3E");
+  --ic-q:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='5' y='5' width='38' height='29' rx='9' fill='%23e4572e'/%3E%3Cpath d='M13 34v9l11-9z' fill='%23e4572e'/%3E%3Cpath d='M18 18c0-4 3-6 6-6s6 2 6 5c0 4-6 4-6 8' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='28' r='2.6' fill='white'/%3E%3C/svg%3E");
+  --ic-hint:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='20' r='13' fill='%23f2c14e'/%3E%3Cpath d='M18 30h12l-2 7h-8z' fill='%23f2c14e'/%3E%3Crect x='18' y='36' width='12' height='4' rx='2' fill='%239a5b00'/%3E%3Crect x='20' y='41' width='8' height='3' rx='1.5' fill='%239a5b00'/%3E%3Cpath d='M18 18c1-4 4-6 7-6' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  --ic-srl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='8' y='6' width='32' height='36' rx='5' fill='%236a4fb3'/%3E%3Cpath d='M15 18l4 4 7-8M15 32l4 4 7-8' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M30 20h6M30 34h6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+a{color:var(--info)}
+
+header.top{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;padding:.7rem 9.5rem .7rem 1.1rem;background:var(--ink);color:#fff}
+.logo{display:block;height:48px;width:auto;background:#fff;border-radius:6px;padding:4px 8px}
+.brand h1{margin:0;font-size:1.3rem;letter-spacing:.01em}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem}
+.chip{background:#eef3f9;color:var(--ink);border-radius:8px;padding:.1rem .6rem;font-size:.85rem;font-weight:600}
+.ident{display:flex;flex-wrap:wrap;gap:.5rem;margin-left:auto;max-width:34rem}
+.fld{display:flex;flex-direction:column;background:#eef3f9;color:var(--ink);border-radius:10px;padding:.2rem .6rem .3rem;min-width:7.5rem}
+.fld.w{flex:1 1 11rem}
+.fld span{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.fld input{background:transparent;border:0;border-bottom:1px solid #b3c0cd;color:var(--ink);width:100%;min-height:32px;padding:.05rem .1rem}
+.fsbtn{position:absolute;top:.7rem;right:.9rem;min-height:44px;background:#eef3f9;color:var(--ink);border:0;border-radius:10px;padding:.3rem .9rem;font-weight:700;font-size:.9rem}
+.fsbtn:hover{background:#fff}
+@media(max-width:768px){header.top{padding:3.7rem 1.1rem .7rem}.ident{margin-left:0;max-width:none;width:100%}}
+
+main{max-width:1120px;margin:0 auto;padding:1rem 1rem 4rem}
+h2{font-size:1.25rem;margin:2rem 0 .3rem}
+h3{font-size:1.05rem;margin:.6rem 0 .3rem}
+p{margin:.35rem 0}
+.card{scroll-margin-top:.8rem}
+.ziel{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.5rem .8rem;margin:.8rem 0}
+.toc{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.toc a{background:#fff;border:1px solid var(--rule);border-radius:999px;padding:.25rem .8rem;text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem}
+.toc a:hover{border-color:var(--info);color:var(--info)}
+
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.85rem;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.5rem .8rem;align-items:center}
+.lg{display:inline-block;width:30px;height:30px;vertical-align:-.55rem;margin-right:.35rem;border-radius:50%;border:2.5px solid;background:#fff center/62% no-repeat}
+.lg.i{border-color:var(--info);background-image:var(--ic-info)}
+.lg.l{border-color:var(--live);border-style:dashed;background-image:var(--ic-live)}
+.lg.t{border-color:var(--task);background-image:var(--ic-task)}
+.lg.s{border-color:var(--srl);border-style:dotted;background-image:var(--ic-srl)}
+
+.box{position:relative;margin:1.4rem 0 1rem;padding:.65rem .9rem .9rem;border-radius:8px}
+.tag{display:inline-flex;align-items:center;gap:.35rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .6rem;border-radius:999px;margin:0 0 .35rem 2.2rem;color:#fff}
+.box::before{content:"";position:absolute;top:-18px;left:-14px;width:50px;height:50px;border-radius:50%;background:#fff center/62% no-repeat;border:3px solid;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:0 2px 5px rgba(19,36,59,.25)}
+.info::before{border-color:var(--info);background-image:var(--ic-info)}
+.live::before{border-color:var(--live);border-style:dashed;background-image:var(--ic-live)}
+.task::before{border-color:var(--task);background-image:var(--ic-task)}
+.task.frage::before{background-image:var(--ic-q)}
+.srl::before{border-color:var(--srl);border-style:dotted;background-image:var(--ic-srl)}
+.info{background:var(--info-bg);border:1.5px solid var(--info);border-left:8px solid var(--info)}
+.info .tag{background:var(--info)}
+.info .tag::before{content:"ℹ INFO"}
+.live{background:var(--live-bg);border:2px dashed var(--live)}
+.live .tag{background:var(--live)}
+.live .tag::before{content:"⚙ INTERAKTIV"}
+.task{background:#fff;border:3px solid var(--task);box-shadow:6px 6px 0 var(--task-bg)}
+.task .tag{background:var(--task);font-size:.8rem}
+.task .tag::before{content:"✎ " attr(data-t)}
+.task.frage .tag::before{content:"? " attr(data-t)}
+.task .afb{float:right;font-size:.78rem;color:var(--mut);border:1px solid var(--rule);border-radius:4px;padding:0 .4rem;margin-top:.1rem}
+.task .op{font-weight:700;color:var(--task)}
+.srl{background:var(--srl-bg);border:2px dotted var(--srl)}
+.srl .tag{background:var(--srl)}
+.srl .tag::before{content:"✔ MEINE NOTIZEN"}
+.merk{width:100%;border-collapse:collapse;background:#fff;font-size:.92rem;margin:.4rem 0}
+.merk th,.merk td{border:1px solid var(--rule);padding:.35rem .5rem;text-align:left;vertical-align:top}
+.merk th{background:#d6e4f8}
+.merk td.zn{font-weight:700;white-space:nowrap}
+.zdot{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;margin-right:.35rem;vertical-align:-.1rem;border:1px solid rgba(0,0,0,.25)}
+.bsp{background:#fff;border:1px dashed var(--info);border-radius:6px;padding:.4rem .75rem;margin:.6rem 0 .2rem}
+.btn{border:1.5px solid var(--task);background:#fff;color:var(--task);border-radius:8px;padding:.35rem 1rem;font-weight:700;min-height:44px}
+.btn:hover{background:var(--task-bg)}
+.btn.g{border-color:var(--live);color:var(--live)}
+.btn.g:hover,.btn.g.on{background:var(--live);color:#fff}
+.btn.weiter{border-color:var(--info);color:var(--info);display:block;margin:1rem 0 0 auto}
+.btn.weiter:hover{background:var(--info-bg)}
+.zeile{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:.4rem 0}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--live)}
+.chk{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-weight:600}
+.chk input{width:1.2rem;height:1.2rem}
+.box select,.box textarea{border:1px solid var(--rule);border-radius:6px;padding:.3rem .55rem;background:#fff;min-height:44px}
+.box textarea{width:100%;min-height:5.5rem;resize:vertical}
+.opts label{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.1rem 0}
+.opts input{width:1.3rem;height:1.3rem;flex:none}
+.fb{margin-top:.5rem;font-size:.95rem;border-radius:6px;padding:.4rem .7rem}
+.fb.ok{color:#14603a;background:#e5f4ec;font-weight:600}
+.fb.falsch{color:#8f2a1e;background:var(--bad-bg)}
+select.ok{border:2px solid var(--live)!important;background:#f0faf4!important}
+select.falsch{border:2px solid var(--bad)!important;background:var(--bad-bg)!important}
+details.hilfe{margin-top:.5rem;background:var(--hint-bg);border-left:5px solid var(--hint);border-radius:4px;padding:.1rem .7rem .4rem}
+details.hilfe>summary{cursor:pointer;font-weight:700;color:var(--hint);min-height:44px;display:flex;align-items:center;padding-left:2rem;background:var(--ic-hint) left center/1.6rem no-repeat}
+details.musterantwort{margin-top:.5rem;background:#f3faf6;border:1.5px solid var(--live);border-radius:6px;padding:.1rem .8rem .5rem}
+details.musterantwort>summary{cursor:pointer;font-weight:700;color:var(--live);min-height:44px;display:flex;align-items:center}
+
+/* ---- Flug ---- */
+.flug{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media(max-width:900px){.flug{grid-template-columns:1fr}}
+.mapwrap{position:relative;background:#0b1b33;border-radius:8px;overflow:hidden;border:1px solid #0b1b33}
+.mapwrap svg{display:block;width:100%;height:auto}
+.mapnote{position:absolute;left:.4rem;bottom:.3rem;color:#dfe8f2;font-size:.68rem;opacity:.85}
+.maperr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#dfe8f2;text-align:center;padding:1rem;font-size:.9rem;pointer-events:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.5rem 0}
+.stops{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0}
+.stops button{border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:.2rem .7rem;min-height:40px;font-size:.88rem;font-weight:600}
+.stops button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.panel{background:#fff;border-radius:8px;border:1px solid var(--rule);overflow:hidden}
+.panel .zkopf{padding:.5rem .8rem;color:#fff;font-weight:700;font-size:1.1rem;display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.panel .zkopf small{font-weight:600;font-size:.8rem;opacity:.95}
+.foto{position:relative;background:#cfd8e2;aspect-ratio:3/2;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .5s}
+.foto .fnav{position:absolute;right:.4rem;top:.4rem;display:flex;gap:.3rem}
+.foto .fnav button{min-height:36px;min-width:36px;border:0;border-radius:8px;background:rgba(255,255,255,.9);font-weight:700}
+.foto .fnav button.on{background:var(--ink);color:#fff}
+.foto .ferr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;color:var(--mut);font-size:.9rem}
+.credit{font-size:.72rem;color:var(--mut);padding:.25rem .8rem;border-bottom:1px solid var(--rule)}
+.cap{font-size:.9rem;padding:.4rem .8rem 0;font-style:italic}
+.blick{margin:.4rem .8rem;background:#f4f7fa;border-radius:6px;padding:.4rem .6rem;font-size:.93rem}
+.steck{width:calc(100% - 1.6rem);margin:.4rem .8rem;border-collapse:collapse;font-size:.88rem}
+.steck th{text-align:left;vertical-align:top;width:9.2rem;padding:.2rem .4rem .2rem 0;color:var(--mut);font-weight:700}
+.steck td{padding:.2rem 0;vertical-align:top}
+.steck tr{border-top:1px solid #edf1f5}
+.pbtns{display:flex;flex-wrap:wrap;gap:.4rem;padding:.3rem .8rem .7rem}
+.diagbox{padding:0 .8rem .7rem}
+.diagbox svg{width:100%;height:auto;background:#fff}
+.pos{font-size:.85rem;color:var(--mut)}
+
+/* ---- Zenit ---- */
+.zgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+@media(max-width:900px){.zgrid{grid-template-columns:1fr}}
+.datum{font-size:1.15rem;font-weight:700}
+.legende2{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.82rem;margin:.3rem 0}
+.legende2 i{display:inline-block;width:1.4rem;height:.7rem;margin-right:.3rem;vertical-align:middle;border-radius:2px}
+.svgcard{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.4rem}
+.svgcard svg{width:100%;height:auto;display:block}
+
+/* ---- Diagramme ---- */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.8rem}
+.dgrid figure{margin:0;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.3rem}
+.dgrid figure svg{width:100%;height:auto;display:block}
+.dgrid figcaption{font-size:.85rem;padding:.1rem .4rem .3rem;font-weight:700}
+.quellen{font-size:.85rem}
+.quellen td,.quellen th{font-size:.82rem}
+
+button.printbtn{position:fixed;right:1rem;bottom:1rem;z-index:5;min-height:44px;border:1px solid var(--rule);background:rgba(255,255,255,.94);color:var(--mut);border-radius:22px;padding:.35rem 1rem;font-size:.85rem}
+button.printbtn:hover{color:var(--ink);border-color:var(--ink)}
+
+@media print{
+  @page{size:A4 portrait;margin:13mm}
+  body{background:#fff;font-size:10pt}
+  header.top{background:#fff;color:#000;padding:0 0 3mm;border-bottom:1px solid #000}
+  .chip,.fld{background:#fff;color:#000;border:1px solid #000}
+  .fld span{color:#000}.fld input{color:#000;border-bottom:1px solid #000}
+  .logo{height:13mm;padding:0}
+  main{padding:0;max-width:none}
+  .printbtn,.fsbtn,.btn,.ctrl,.stops,.pbtns,.fnav,.toc,.legend,details.hilfe,details.musterantwort,input[type=range]{display:none!important}
+  .box,.panel,figure,.svgcard,.merk tr{break-inside:avoid}
+  .flug,.zgrid{grid-template-columns:1fr 1fr}
+  .info{background:#fff;border:1px solid #000;border-left:6px solid #000}
+  .live{background:#fff;border:2px dashed #000}
+  .task{background:#fff;border:3px double #000;box-shadow:none}
+  .srl{background:#fff;border:2px dotted #000}
+  .tag{background:#fff!important;color:#000;border:1px solid #000}
+  .box::before,.lg{filter:grayscale(1)}
+  .box::before{border-color:#000;box-shadow:none}
+  .dgrid{grid-template-columns:1fr 1fr}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <img class="logo" alt="Logo Dürer-Gymnasium Nürnberg" src="data:image/png;base64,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">
+  <div class="brand"><h1>Die Tropen: ein Flug vom Regenwald in die Wüste</h1><div class="chips"><span class="chip">Geographie</span><span class="chip">Jahrgangsstufe 10</span><span class="chip">Klima- und Vegetationszonen</span><span class="chip">Infoseite / Lerngrundlage</span></div></div>
+  <div class="ident">
+    <label class="fld w"><span>Name</span><input type="text" data-s="name" autocomplete="off" aria-label="Name"></label>
+    <label class="fld"><span>Klasse</span><input type="text" data-s="klasse" autocomplete="off" aria-label="Klasse"></label>
+    <label class="fld"><span>Datum</span><input type="text" data-s="datum" autocomplete="off" aria-label="Datum"></label>
+  </div>
+  <button type="button" class="fsbtn" id="fsBtn" title="Vollbild ein/aus">⛶ Vollbild</button>
+</header>
+
+<main>
+  <div class="legend" aria-label="Legende">
+    <b>So erkennst du die Bausteine:</b>
+    <span><i class="lg i"></i>Info zum Lesen</span>
+    <span><i class="lg l"></i>Zum Ausprobieren</span>
+    <span><i class="lg t"></i>Hier musst du etwas tun</span>
+    <span><i class="lg s"></i>Deine Notizen</span>
+  </div>
+
+  <p class="ziel"><b>Lernziel:</b> Du kannst die Klima- und Vegetationszonen der Tropen vom Äquator bis zum Wendekreis beschreiben und erklären, warum sich Niederschlag und Vegetation mit der Breitenlage ändern (Zenitstand der Sonne, Wanderung der ITC, Passate). Du kannst Klimadiagramme den Zonen zuordnen.</p>
+  <nav class="toc" aria-label="Inhalt">
+    <a href="#t1">1 Der Flug</a><a href="#t2">2 Warum? Zenitstand &amp; ITC</a><a href="#t3">3 Klimadiagramme</a><a href="#t4">4 Merktabelle</a><a href="#t5">5 Selbstcheck</a><a href="#quellen">Quellen</a>
+  </nav>
+
+  <!-- ===================== THEMA 1 ===================== -->
+  <section class="card" id="t1">
+    <h2>1 Der Flug: 2000 km von Kisangani nach Faya-Largeau</h2>
+    <section class="box info">
+      <span class="tag"></span>
+      <p>Wir fliegen von <b>Kisangani</b> (DR Kongo, fast am Äquator) genau nach Norden bis <b>Faya-Largeau</b> im Norden des Tschad (18° N). Unterwegs landen wir in <b>Bangui</b>, <b>Sarh</b> und <b>Abéché</b>. Auf nur 18 Breitengraden durchqueren wir alle Klima- und Vegetationszonen der Tropen – vom immergrünen Regenwald bis in die Sahara.</p>
+      <p>Auf der Südhalbkugel wiederholt sich die Abfolge spiegelbildlich (Savannen in Angola und Sambia, Wüsten Namib und Kalahari).</p>
+    </section>
+
+    <section class="box live">
+      <span class="tag"></span>
+      <div class="flug">
+        <div>
+          <div class="mapwrap" id="map1wrap">
+            <svg id="map1" viewBox="-20 -38 75 74" role="img" aria-label="Satellitenbild Afrika mit Flugroute">
+              <image class="welt" href="https://commons.wikimedia.org/wiki/Special:FilePath/Whole_world_-_land_and_oceans.jpg?width=3840" x="-180" y="-90" width="360" height="180" preserveAspectRatio="none"/>
+              <g id="ov1"></g>
+            </svg>
+            <div class="maperr" hidden>Das Satellitenbild braucht eine Internetverbindung.</div>
+            <div class="mapnote">Satellitenbild: NASA (gemeinfrei)</div>
+          </div>
+          <div class="ctrl">
+            <button type="button" class="btn g" id="play">▶ Flug starten</button>
+            <button type="button" class="btn g" id="zoomBtn">🔍 Flugroute heranzoomen</button>
+            <label class="chk"><input type="checkbox" id="zonenChk" data-s="zonen" checked> Zonen einblenden</label>
+          </div>
+          <label for="flugpos" class="pos">Flugposition: <span id="posTxt"></span></label>
+          <input type="range" id="flugpos" min="0" max="1000" value="0" data-s="flugpos" aria-label="Flugposition">
+          <div class="stops" id="stops" aria-label="Zwischenlandungen"></div>
+        </div>
+        <div class="panel" id="panel" aria-live="polite">
+          <div class="zkopf" id="pKopf"><span id="pName"></span><small id="pLage"></small></div>
+          <div class="foto"><img id="pImg" alt=""><div class="ferr" id="pErr" hidden>Foto konnte nicht geladen werden (Internetverbindung nötig).</div><div class="fnav"><button type="button" data-f="0" class="on" aria-label="Foto 1">1</button><button type="button" data-f="1" aria-label="Foto 2">2</button></div></div>
+          <div class="cap" id="pCap"></div>
+          <div class="credit" id="pCredit"></div>
+          <div class="blick"><b>✈ Blick aus dem Fenster:</b> <span id="pBlick"></span></div>
+          <table class="steck" id="pSteck"></table>
+          <div class="pbtns"><button type="button" class="btn g" id="diagBtn">📊 Klimadiagramm einblenden</button></div>
+          <div class="diagbox" id="pDiag" hidden></div>
+        </div>
+      </div>
+    </section>
+    <button type="button" class="btn weiter" data-weiter="t2">Weiter zu 2: Warum? ↓</button>
+  </section>
+
+  <!-- ===================== THEMA 2 ===================== -->
+  <section class="card" id="t2">
+    <h2>2 Warum? Breitenlage, Zenitstand und Wanderung der ITC</h2>
+    <section class="box info">
+      <span class="tag"></span>
+      <table class="merk">
+        <tr><th>Begriff</th><th>Bedeutung</th></tr>
+        <tr><td><b>Zenitstand</b></td><td>Die Sonne steht mittags senkrecht (90°) über einem Ort. Das ist nur zwischen den Wendekreisen (23,4° N und 23,4° S) möglich. Am Äquator steht die Sonne zweimal im Jahr im Zenit (ca. 21. März und 23. September), am Wendekreis nur einmal (21. Juni bzw. 21. Dezember). Dazwischen liegen zwei Zenitstände, die zum Wendekreis hin immer näher zusammenrücken.</td></tr>
+        <tr><td><b>ITC</b> (Innertropische Konvergenz)</td><td>Tiefdruckrinne, in der die Passate zusammenströmen. Dort, wo die Sonne fast senkrecht steht, erwärmt sich der Boden am stärksten. Feuchtwarme Luft steigt auf, kühlt ab, Wasserdampf kondensiert: Es bilden sich hohe Quellwolken und kräftige <b>Zenitalregen</b> (Gewitter am Nachmittag).</td></tr>
+        <tr><td><b>Wanderung der ITC</b></td><td>Die ITC folgt dem Zenitstand der Sonne mit etwa vier bis sechs Wochen Verspätung nach Norden (Nordsommer) und nach Süden (Südsommer). Wo sie gerade liegt, ist <b>Regenzeit</b>.</td></tr>
+        <tr><td><b>Passate</b></td><td>Beständige Winde vom subtropischen Hochdruckgürtel (um 25–30°) zur ITC: auf der Nordhalbkugel Nordostpassat (in Westafrika „Harmattan“), auf der Südhalbkugel Südostpassat. Im Hochdruckgebiet sinkt die Luft ab, erwärmt sich und wird trocken – dort liegen die großen Wüsten.</td></tr>
+      </table>
+      <div class="svgcard" style="margin-top:.6rem">
+        <svg id="hadley" viewBox="0 0 640 250" role="img" aria-label="Schema der tropischen Zirkulation"></svg>
+      </div>
+      <div class="bsp"><b>Die Kette zum Merken:</b> Breitenlage → Zahl und Abstand der Zenitstände → wie lange liegt die ITC über dem Ort? → Zahl der humiden Monate → Vegetation. Je weiter ein Ort vom Äquator entfernt ist, desto kürzer verweilt die ITC dort und desto länger wehen die trockenen Passate.</div>
+    </section>
+
+    <section class="box live">
+      <span class="tag"></span>
+      <p>Verschiebe den Regler durch das Jahr. Beobachte, wo die Sonne im Zenit steht, wo der Regengürtel der ITC liegt und an welchen Stationen gerade Regenzeit (humider Monat) ist.</p>
+      <div class="zeile"><button type="button" class="btn g" id="jahrPlay">▶ Jahr abspielen</button><span class="datum" id="datumTxt"></span></div>
+      <input type="range" id="tag" min="1" max="365" value="80" data-s="tag" aria-label="Tag im Jahr">
+      <div class="legende2">
+        <span><i style="background:#ffd23f"></i>Zenitstand der Sonne</span>
+        <span><i style="background:rgba(60,140,255,.55)"></i>Regengürtel der ITC (vereinfachtes Modell)</span>
+        <span><i style="background:#2f7de1;border-radius:50%;width:.8rem;height:.8rem"></i>Station humid (Klimadaten dieses Monats)</span>
+        <span><i style="background:#f0a020;border-radius:50%;width:.8rem;height:.8rem"></i>Station arid</span>
+      </div>
+      <div class="zgrid">
+        <div class="mapwrap">
+          <svg id="map2" viewBox="-20 -38 75 74" role="img" aria-label="Karte Zenitstand und ITC">
+            <image class="welt" href="https://commons.wikimedia.org/wiki/Special:FilePath/Whole_world_-_land_and_oceans.jpg?width=3840" x="-180" y="-90" width="360" height="180" preserveAspectRatio="none"/>
+            <g id="ov2"></g>
+          </svg>
+          <div class="maperr" hidden>Das Satellitenbild braucht eine Internetverbindung.</div>
+        </div>
+        <div>
+          <div class="svgcard"><svg id="sonne" viewBox="0 0 420 230" role="img" aria-label="Mittagssonnenstand entlang der Flugroute"></svg></div>
+          <table class="merk" id="zTab"></table>
+        </div>
+      </div>
+      <p class="pos">Hinweis: Der Regengürtel ist ein vereinfachtes Modell (ca. 1 Monat Verspätung gegenüber dem Zenitstand). Die Farbe der Stationen beruht dagegen auf echten Klimadaten. In Äquatornähe regnet es durch tägliche Gewitter auch, wenn die ITC gerade weiter entfernt ist.</p>
+    </section>
+    <button type="button" class="btn weiter" data-weiter="t3">Weiter zu 3: Klimadiagramme ↓</button>
+  </section>
+
+  <!-- ===================== THEMA 3 ===================== -->
+  <section class="card" id="t3">
+    <h2>3 Die Klimadiagramme der fünf Stationen</h2>
+    <section class="box info">
+      <span class="tag"></span>
+      <p><b>So liest du die Diagramme:</b> Rote Linie = Monatsmitteltemperatur (linke Achse), blaue Linie = Monatsniederschlag (rechte Achse). Maßstab: 10 °C entsprechen 20 mm. Liegt die Niederschlagslinie über der Temperaturlinie, ist der Monat <b>humid</b> (blaue Fläche: mehr Niederschlag als Verdunstung), sonst <b>arid</b> (orange gepunktete Fläche). Über 100 mm ist die Niederschlagsachse auf ein Zehntel verkürzt (dunkelblau). Die ☀-Zeichen markieren die Zenitstände der Sonne.</p>
+    </section>
+    <section class="box live">
+      <span class="tag"></span>
+      <div class="zeile">
+        <label class="chk"><input type="checkbox" id="zChk" data-s="zchk" checked> Zenitstände einzeichnen</label>
+        <label class="chk"><input type="checkbox" id="hChk" data-s="hchk" checked> humide/aride Monate färben</label>
+      </div>
+      <div class="dgrid" id="dgrid"></div>
+    </section>
+    <button type="button" class="btn weiter" data-weiter="t4">Weiter zu 4: Merktabelle ↓</button>
+  </section>
+
+  <!-- ===================== THEMA 4 ===================== -->
+  <section class="card" id="t4">
+    <h2>4 Merktabelle: Klima- und Vegetationszonen der Tropen</h2>
+    <section class="box info">
+      <span class="tag"></span>
+      <div class="svgcard"><svg id="profil" viewBox="0 0 900 272" role="img" aria-label="Profil vom Regenwald zur Wüste"></svg></div>
+      <div style="overflow-x:auto">
+      <table class="merk">
+        <tr><th>Zone</th><th>Lage (Afrika, ca.)</th><th>humide Monate</th><th>Niederschlag/Jahr</th><th>Regenzeiten</th><th>Vegetation</th></tr>
+        <tr><td class="zn"><i class="zdot" style="background:var(--z-regen)"></i>Tropischer Regenwald</td><td>Äquator bis ca. 5°</td><td>9,5–12</td><td>&gt; 1500 mm</td><td>ganzjährig, zwei Maxima nach den Zenitständen</td><td>immergrüner Wald mit Stockwerkbau, Brettwurzeln, Lianen, Epiphyten; sehr artenreich</td></tr>
+        <tr><td class="zn"><i class="zdot" style="background:var(--z-feucht)"></i>Feuchtsavanne</td><td>ca. 5–8°</td><td>7–9,5</td><td>ca. 1000–1500 mm</td><td>lange Regenzeit (oft zweigipflig), kurze Trockenzeit</td><td>hohes Gras (2–5 m), regengrüne Bäume, Galeriewälder an Flüssen</td></tr>
+        <tr><td class="zn"><i class="zdot" style="background:var(--z-trocken)"></i>Trockensavanne</td><td>ca. 8–12°</td><td>4,5–7</td><td>ca. 500–1000 mm</td><td>eine Regenzeit im Sommer</td><td>Gras 1–2 m, lichte Trockenwälder, Bäume werfen in der Trockenzeit Laub ab (z. B. Affenbrotbaum)</td></tr>
+        <tr><td class="zn"><i class="zdot" style="background:var(--z-dorn)"></i>Dornsavanne (Sahel)</td><td>ca. 12–16°</td><td>2–4,5</td><td>ca. 250–500 mm</td><td>eine kurze, unsichere Regenzeit (Juli–September)</td><td>lückiges, niedriges Gras, Dornsträucher, Schirmakazien</td></tr>
+        <tr><td class="zn"><i class="zdot" style="background:var(--z-wueste)"></i>Wüste (Sahara)</td><td>ab ca. 16° bis über den Wendekreis</td><td>0–2</td><td>&lt; 250 mm</td><td>keine; seltene Starkregen</td><td>fast vegetationslos; Pflanzen nur in Oasen und Wadis</td></tr>
+      </table>
+      </div>
+      <p>Die Grenzen sind <b>Übergänge</b>, keine scharfen Linien. Die Breitenangaben gelten für West- und Zentralafrika; im Hochland Ostafrikas oder an Küsten mit kalten Meeresströmungen sieht es anders aus.</p>
+    </section>
+    <button type="button" class="btn weiter" data-weiter="t5">Weiter zu 5: Selbstcheck ↓</button>
+  </section>
+
+  <!-- ===================== THEMA 5 ===================== -->
+  <section class="card" id="t5">
+    <h2>5 Selbstcheck</h2>
+    <section class="box task" data-t="Aufgabe 1">
+      <span class="tag" data-t="Aufgabe 1"></span><span class="afb">AFB II</span>
+      <p><span class="op">Ordne zu:</span> Welche Zone gehört zu welchem Klimadiagramm? Die Stationen sind hier ohne Namen dargestellt.</p>
+      <div class="dgrid" id="quizgrid"></div>
+      <div class="fb" id="fb1" hidden></div>
+      <div class="zeile"><button type="button" class="btn" id="check1">Prüfen</button></div>
+      <details class="hilfe"><summary>Hilfe zu Aufgabe 1</summary>
+        <p><b>Stufe 1:</b> Zähle in jedem Diagramm die humiden Monate (blaue Fläche).</p>
+        <p><b>Stufe 2:</b> Regenwald 9,5–12, Feuchtsavanne 7–9,5, Trockensavanne 4,5–7, Dornsavanne 2–4,5, Wüste unter 2 humide Monate.</p></details>
+    </section>
+
+    <section class="box task frage" data-t="Frage 2">
+      <span class="tag" data-t="Frage 2"></span><span class="afb">AFB II</span>
+      <p><span class="op">Entscheide:</span> In Faya-Largeau (18° N) steht die Sonne zweimal im Jahr im Zenit. Trotzdem fällt fast kein Regen. Warum?</p>
+      <div class="opts" id="q2">
+        <label><input type="radio" name="q2" value="a" data-s="q2"> Die Sonne steht dort zu tief, deshalb ist es zu kühl für Verdunstung.</label>
+        <label><input type="radio" name="q2" value="b" data-s="q2"> Die ITC erreicht den Ort kaum; fast das ganze Jahr wehen trockene Passate aus dem Hochdruckgebiet.</label>
+        <label><input type="radio" name="q2" value="c" data-s="q2"> Es gibt dort keine Flüsse, aus denen Wasser verdunsten kann.</label>
+      </div>
+      <div class="fb" id="fb2" hidden></div>
+      <div class="zeile"><button type="button" class="btn" id="check2">Prüfen</button></div>
+      <details class="hilfe"><summary>Hilfe zu Frage 2</summary>
+        <p><b>Stufe 1:</b> Schau dir im Interaktiv-Teil von Thema 2 den August an. Bis wohin reicht der Regengürtel?</p>
+        <p><b>Stufe 2:</b> Die ITC folgt dem Zenitstand, erreicht aber nicht den Wendekreis. Was weht nördlich der ITC?</p></details>
+    </section>
+
+    <section class="box task frage" data-t="Frage 3">
+      <span class="tag" data-t="Frage 3"></span><span class="afb">AFB I</span>
+      <p><span class="op">Gib an:</span> Wie oft im Jahr steht die Sonne an einem Ort direkt auf dem nördlichen Wendekreis (23,4° N) im Zenit?</p>
+      <div class="opts" id="q3">
+        <label><input type="radio" name="q3" value="2" data-s="q3"> zweimal</label>
+        <label><input type="radio" name="q3" value="0" data-s="q3"> nie</label>
+        <label><input type="radio" name="q3" value="1" data-s="q3"> einmal</label>
+      </div>
+      <div class="fb" id="fb3" hidden></div>
+      <div class="zeile"><button type="button" class="btn" id="check3">Prüfen</button></div>
+      <details class="hilfe"><summary>Hilfe zu Frage 3</summary>
+        <p><b>Stufe 1:</b> Der Wendekreis ist der nördlichste Ort, an dem die Sonne überhaupt senkrecht stehen kann.</p>
+        <p><b>Stufe 2:</b> Am 21. Juni „wendet“ die Sonne dort und wandert wieder nach Süden.</p></details>
+    </section>
+
+    <section class="box task" data-t="Aufgabe 4">
+      <span class="tag" data-t="Aufgabe 4"></span><span class="afb">AFB III</span>
+      <p><span class="op">Erkläre</span> mithilfe der Begriffe <i>Zenitstand</i>, <i>ITC</i> und <i>Passat</i>, warum die Zahl der humiden Monate vom Äquator zum Wendekreis hin abnimmt.</p>
+      <textarea id="a4" data-s="a4" maxlength="900" aria-label="Erklärung Aufgabe 4" placeholder="Deine Erklärung …"></textarea>
+      <details class="musterantwort" id="ma4" hidden><summary>Musterantwort ansehen (erst nach eigener Antwort)</summary>
+        <p>Die ITC entsteht dort, wo die Sonne fast senkrecht steht und den Boden am stärksten erwärmt: Die Luft steigt auf und es regnet (Zenitalregen). Die ITC wandert mit dem Zenitstand zwischen Nord- und Südhalbkugel hin und her. Am Äquator liegt sie zweimal im Jahr über dem Ort und ist nie weit weg, daher ist es fast ganzjährig humid. Je weiter ein Ort vom Äquator entfernt ist, desto kürzer liegt er im Bereich der ITC und desto länger wehen die trockenen Passate aus dem subtropischen Hochdruckgürtel. Am Rand der Tropen erreicht die ITC den Ort kaum noch: Es entsteht Wüste.</p>
+        <p><i>Kriterien:</i> Zusammenhang Zenitstand → Aufsteigen → Regen; Wanderung der ITC; Dauer der Regenzeit nimmt mit der Entfernung vom Äquator ab; trockener Passat in der übrigen Zeit.</p></details>
+    </section>
+
+    <section class="box srl">
+      <span class="tag"></span>
+      <p>Hier kannst du dir Notizen machen (z. B. für deinen Hefteintrag in OneNote). Sie bleiben in diesem Browser gespeichert.</p>
+      <textarea data-s="notizen" maxlength="3000" aria-label="Meine Notizen" placeholder="Meine Notizen …"></textarea>
+    </section>
+    <button type="button" class="btn weiter" data-weiter="quellen">Weiter zu den Quellen ↓</button>
+  </section>
+
+  <!-- ===================== QUELLEN ===================== -->
+  <section class="card" id="quellen">
+    <h2>Quellen</h2>
+    <section class="box info quellen">
+      <span class="tag"></span>
+      <h3>Fotos und Satellitenbild (Wikimedia Commons)</h3>
+      <p>Die Fotos werden beim Öffnen direkt von Wikimedia Commons geladen (Internetverbindung nötig). Sie wurden nicht verändert, nur zugeschnitten angezeigt.</p>
+      <div style="overflow-x:auto"><table class="merk" id="qTab"></table></div>
+      <h3>Klimadaten</h3>
+      <ul id="qKlima"></ul>
+      <h3>Fachliche Grundlage</h3>
+      <ul>
+        <li>ISB Bayern: LehrplanPLUS Gymnasium, Geographie Jahrgangsstufe 10, Lernbereich „Klima- und Vegetationszonen: Tropen und aride Subtropen“.</li>
+        <li>Schwellenwerte der humiden Monate nach der Gliederung der Tropen nach Lauer/Troll, wie in Schulbüchern üblich.</li>
+        <li>Zenitstände berechnet mit einer Näherungsformel für die Sonnendeklination (Genauigkeit ca. ± 2 Tage). Regengürtel als vereinfachtes Modell.</li>
+      </ul>
+      <p>Seite erstellt für den Unterricht am Dürer-Gymnasium Nürnberg (Text, Grafiken und Diagramme: eigene Darstellung).</p>
+    </section>
+    <button type="button" class="btn weiter" data-weiter="t1">Zurück zum Anfang ↑</button>
+  </section>
+</main>
+
+<button type="button" class="printbtn" id="printBtn" title="Als PDF speichern oder drucken (DIN A4)">PDF/Drucken (A4)</button>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var NS='http://www.w3.org/2000/svg';
+var MON=['J','F','M','A','M','J','J','A','S','O','N','D'];
+var MONL=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+
+/* ================= Speicher ================= */
+var KEY='geo10-tropen-flug-v1', S={};
+try{ S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ S={}; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function bindStore(){
+  $$('[data-s]').forEach(function(el){
+    var k=el.getAttribute('data-s');
+    if(el.type==='radio'){ if(S[k]!==undefined && el.value===S[k]) el.checked=true; }
+    else if(el.type==='checkbox'){ if(S[k]!==undefined) el.checked=!!S[k]; }
+    else if(S[k]!==undefined){ el.value=S[k]; }
+    el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'||el.type==='radio'?'change':'input',function(){
+      if(el.type==='radio'){ if(el.checked) S[k]=el.value; }
+      else if(el.type==='checkbox'){ S[k]=el.checked; }
+      else S[k]=el.value;
+      save();
+    });
+  });
+}
+
+/* ================= Daten ================= */
+var ST=[
+ {id:'kis',name:'Kisangani',land:'DR Kongo',lat:0.517,lon:25.2,h:447,zone:'regen',
+  T:[26,26,26,26,26,25.5,24,24,24.5,25,24.5,25],P:[53,84,178,158,137,114,132,165,183,218,198,84],
+  q:'BBC Weather Centre (Mittelwerte), zitiert nach Wikipedia „Kisangani“'},
+ {id:'ban',name:'Bangui',land:'Zentralafrik. Rep.',lat:4.373,lon:18.563,h:369,zone:'feucht',
+  T:[25.2,26.9,27.6,27.1,26.4,25.5,25.0,25.1,25.1,25.0,25.4,25.2],P:[11.1,43.3,98.3,117.6,151.7,160.8,196.8,218.3,175.7,198.4,68.5,18.0],
+  q:'NOAA, Klimanormalwerte 1991–2020, zitiert nach Wikipedia „Bangui“'},
+ {id:'sar',name:'Sarh',land:'Tschad',lat:9.15,lon:18.383,h:347,zone:'trocken',
+  T:[26.3,29.3,32.0,32.6,30.6,28.3,26.9,26.3,27.0,28.0,27.9,26.5],P:[0.1,1.6,9.5,37.4,82.1,135.9,234.4,243.7,165.5,55.8,3.3,0.0],
+  q:'Météo Climat 1991–2020 (Temperatur), NOAA (Niederschlag), zitiert nach Wikipedia „Sarh“'},
+ {id:'abe',name:'Abéché',land:'Tschad',lat:13.833,lon:20.835,h:542,zone:'dorn',
+  T:[24.9,26.9,30.1,32.8,32.8,31.7,28.8,27.0,28.6,29.7,27.7,25.5],P:[0.0,0.0,0.1,3.2,12.1,34.6,98.1,166.2,53.4,5.1,0.1,0.0],
+  q:'NOAA, Klimanormalwerte 1961–1990, zitiert nach Wikipedia „Abéché“'},
+ {id:'fay',name:'Faya-Largeau',land:'Tschad',lat:17.917,lon:19.117,h:245,zone:'wueste',
+  T:[20.0,22.2,26.0,30.8,33.0,34.1,33.4,33.1,32.7,29.5,24.5,21.0],P:[0,0,0,0.1,0.4,0.3,3.0,7.0,0.8,0.1,0,0],
+  q:'WMO, Klimanormalwerte 1961–1990, zitiert nach Wikipedia „Faya-Largeau“'}
+];
+var LIC={
+ 'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/deed.de',
+ 'CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/deed.de',
+ 'CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/deed.de',
+ 'CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/deed.de',
+ 'gemeinfrei':'https://commons.wikimedia.org/wiki/Commons:Licensing/de'
+};
+function F(file,w){ return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width='+(w||1280); }
+var IMG={
+ regen:[
+  {f:'Rainforest_-_Ituri_(20874628148).jpg',cap:'Geschlossenes Kronendach des Ituri-Regenwalds (DR Kongo), aus der Luft',a:'MONUSCO Photos / Abel Kavanagh',l:'CC BY-SA 2.0'},
+  {f:'Rainforest_Gabon.jpg',cap:'Urwaldriese mit Brettwurzeln im Regenwald von Gabun',a:'Axel Rouvin',l:'CC BY 2.0'}],
+ feucht:[
+  {f:'Comoé_national_park_on_the_wayto_Gaoui.jpg',cap:'Mannshohes Gras und Bäume in der Feuchtsavanne (Comoé-Nationalpark, Côte d’Ivoire)',a:'Hanay',l:'CC BY-SA 3.0'},
+  {f:'Woodland_in_Guinea_Savanna.JPG',cap:'Baumreiche Guinea-Savanne mit feuerresistenten Bäumen bei Kintampo (Ghana)',a:'Akiwumi',l:'CC BY-SA 3.0'}],
+ trocken:[
+  {f:'Arbres_dans_la_savane.jpg',cap:'Trockensavanne mit einzelnen Bäumen im Pendjari-Nationalpark (Benin), Juni',a:'Padonou Dotou',l:'CC BY-SA 4.0'},
+  {f:'Savane_dans_le_parc_national_de_la_Pendjari.jpg',cap:'Frisches Grün zu Beginn der Regenzeit (Pendjari-Nationalpark, Benin)',a:'Padonou Dotou',l:'CC BY-SA 4.0'}],
+ dorn:[
+  {f:'Acacia_Trees_(24227057806).jpg',cap:'Schirmakazien in den Ebenen am Ennedi-Gebirge (Tschad)',a:'David Stanley',l:'CC BY 2.0'},
+  {f:'Niger,_Guesselbodi_(8),_view_of_village.jpg',cap:'Sahel am Ende der Trockenzeit: Dornbäume und kahler Boden bei Guesselbodi (Niger), März',a:'NigerTZai',l:'CC BY-SA 4.0'}],
+ wueste:[
+  {f:'Southern_Saharan_Dunes_(24300859242).jpg',cap:'Sanddünen der südlichen Sahara im Norden des Tschad',a:'David Stanley',l:'CC BY 2.0'},
+  {f:'Lake_Boukou_at_Ounianga_Serir_(24422355826).jpg',cap:'Oase: Boukou-See bei Ounianga Serir (Nordtschad)',a:'David Stanley',l:'CC BY 2.0'}]
+};
+var Z={
+ regen:{name:'Tropischer Regenwald',col:'#1e7b3a',from:-6,to:3.5,
+  blick:'Ein geschlossenes, dunkelgrünes Kronendach bis zum Horizont. Über den Bäumen hängen Dunstschleier, am Nachmittag türmen sich Gewitterwolken auf. Flüsse winden sich als braune Bänder durch den Wald.',
+  s:[['Breitenlage','Äquator bis ca. 5° N/S'],['Temperatur','ganzjährig ca. 25–27 °C; Tageszeitenklima: Der Unterschied zwischen Tag und Nacht ist größer als zwischen den Monaten'],['Niederschlag','über 1500 mm; 9,5–12 humide Monate'],['Regenzeiten','ganzjährig Regen, zwei Maxima nach den beiden Zenitständen'],['Ursache','Die ITC zieht zweimal im Jahr über den Ort und ist nie weit entfernt. Täglich steigt feuchtwarme Luft auf: Zenitalregen.'],['Vegetation','immergrüner Wald mit Stockwerkbau (bis 60 m), Brettwurzeln, Lianen, Aufsitzerpflanzen; extrem artenreich']]},
+ feucht:{name:'Feuchtsavanne',col:'#7cb342',from:3.5,to:7.5,
+  blick:'Der Wald reißt auf. Grasflächen wechseln sich mit Baumgruppen ab, an den Flüssen ziehen sich dunkelgrüne Galeriewälder entlang. In der Trockenzeit sieht man Rauch von Grasbränden.',
+  s:[['Breitenlage','ca. 5–8° N/S'],['Temperatur','ganzjährig warm, 25–28 °C'],['Niederschlag','ca. 1000–1500 mm; 7–9,5 humide Monate'],['Regenzeiten','lange Regenzeit, oft mit zwei Gipfeln; kurze Trockenzeit im Nordwinter'],['Ursache','Die beiden Zenitstände liegen näher zusammen. Die ITC liegt lange über dem Gebiet, im Nordwinter weht kurz der trockene Passat.'],['Vegetation','hohes Gras (2–5 m, „Elefantengras“), regengrüne Laubbäume, Galeriewälder an Flüssen']]},
+ trocken:{name:'Trockensavanne',col:'#c9b23a',from:7.5,to:12,
+  blick:'Weite Grasländer mit verstreuten Bäumen. In der Regenzeit leuchtet alles grün, in der Trockenzeit wird das Gras gelb und viele Bäume stehen kahl. Felder und Dörfer werden häufiger.',
+  s:[['Breitenlage','ca. 8–12° N/S'],['Temperatur','25–33 °C; heißeste Zeit kurz vor der Regenzeit (April)'],['Niederschlag','ca. 500–1000 mm; 4,5–7 humide Monate'],['Regenzeiten','eine Regenzeit im Sommer (Mai–Oktober)'],['Ursache','Die ITC erreicht das Gebiet nur im Nordsommer. Im Winter weht monatelang der trockene Nordostpassat (Harmattan).'],['Vegetation','Gras 1–2 m, lichte Trockenwälder; Bäume werfen in der Trockenzeit ihr Laub ab (z. B. Affenbrotbaum)']]},
+ dorn:{name:'Dornsavanne (Sahel)',col:'#d9822b',from:12,to:15.5,
+  blick:'Der Boden schimmert rötlich-braun durch. Nur noch einzelne Schirmakazien und Dornbüsche, dazwischen niedriges, lückiges Gras. Viehherden ziehen zu den wenigen Wasserstellen.',
+  s:[['Breitenlage','ca. 12–16° N/S (in Afrika: Sahel)'],['Temperatur','sehr heiß, bis über 32 °C im Monatsmittel'],['Niederschlag','ca. 250–500 mm; 2–4,5 humide Monate'],['Regenzeiten','eine kurze Regenzeit (Juli–September); von Jahr zu Jahr sehr unterschiedlich'],['Ursache','Die ITC erreicht diesen Raum nur kurz am Nordrand ihrer Wanderung. Den Rest des Jahres herrscht trockener Passat.'],['Vegetation','lückiges, niedriges Gras, Dornsträucher, Schirmakazien: kleine Blätter, Dornen und tiefe Wurzeln schützen vor Trockenheit und Tierfraß']]},
+ wueste:{name:'Wüste (Sahara)',col:'#e8c27a',from:15.5,to:24,
+  blick:'Sand, Fels und Geröll, so weit das Auge reicht. Dünen werfen lange Schatten. Nur in einer Oase glitzert Wasser zwischen Dattelpalmen.',
+  s:[['Breitenlage','ab ca. 16° bis über den Wendekreis (Sahara)'],['Temperatur','große Tages- und Jahresschwankungen; Sommer über 33 °C, Winter ca. 20 °C'],['Niederschlag','unter 250 mm (Faya-Largeau: ca. 12 mm); 0–2 humide Monate'],['Regenzeiten','keine; Regen fällt selten und unregelmäßig'],['Ursache','außerhalb der ITC-Wanderung; ganzjährig absinkende, trockene Luft des subtropischen Hochdruckgürtels und Passat'],['Vegetation','fast vegetationslos; Pflanzen nur in Oasen und Wadis (Dattelpalmen, Gräser)']]}
+};
+var ZORD=['regen','feucht','trocken','dorn','wueste'];
+function zoneAt(lat){ for(var i=0;i<ZORD.length;i++){ var z=Z[ZORD[i]]; if(lat<z.to) return ZORD[i]; } return 'wueste'; }
+
+/* ================= Astronomie ================= */
+function decl(d){ return 23.44*Math.sin(2*Math.PI*(d-81)/365); }
+function zenitTage(lat){
+  if(Math.abs(lat)>23.44) return [];
+  var a=Math.asin(lat/23.44)*365/(2*Math.PI);
+  var d1=81+a, d2=81+182.5-a;
+  if(lat<0){ d1=81+365+a; }
+  var r=[((d1-1)%365+365)%365+1, ((d2-1)%365+365)%365+1].sort(function(x,y){return x-y;});
+  if(Math.abs(r[0]-r[1])<2) return [r[0]];
+  return r;
+}
+var MTAGE=[31,28,31,30,31,30,31,31,30,31,30,31];
+function tag2datum(d){ d=Math.round(d); var m=0; while(m<11 && d>MTAGE[m]){ d-=MTAGE[m]; m++; } return {t:d,m:m}; }
+function datumTxt(d){ var x=tag2datum(d); return x.t+'. '+MONL[x.m]; }
+function regenMitte(d){ return 2+12*Math.sin(2*Math.PI*(d-115)/365); }
+function humid(st,m){ return st.P[m] > 2*st.T[m]; }
+function humidZahl(st){ var n=0; for(var m=0;m<12;m++) if(humid(st,m)) n++; return n; }
+function fmt(x,n){ return x.toFixed(n===undefined?1:n).replace('.',','); }
+function gms(lat,ns){ var d=Math.floor(Math.abs(lat)), m=Math.round((Math.abs(lat)-d)*60); if(m===60){d++;m=0;} return d+'°'+(m<10?'0':'')+m+'′ '+(ns||(lat>=0?'N':'S')); }
+
+/* ================= SVG-Helfer ================= */
+function el(tag,attrs,parent,txt){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); if(txt!==undefined) e.textContent=txt; if(parent) parent.appendChild(e); return e; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+/* ================= Klimadiagramm ================= */
+function diagramm(st,opt){
+  opt=opt||{};
+  var W=360,H=262,x0=42,x1=318,yb=222,yt=58,dx=(x1-x0)/12,s=(yb-yt)/116;
+  function pe(p){ return p<=100?p:100+(p-100)/10; }
+  function yP(p){ return yb-pe(p)*s; }
+  function yE(e){ return yb-e*s; }
+  function yT(t){ return yb-2*t*s; }
+  function xm(m){ return x0+(m+0.5)*dx; }
+  var uid='p'+(++diagramm.n);
+  var o='<svg xmlns="'+NS+'" viewBox="0 0 '+W+' '+H+'" font-family="Segoe UI,Arial,sans-serif">';
+  o+='<defs><pattern id="'+uid+'" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fde7b8"/><circle cx="2" cy="2" r=".9" fill="#d98a00"/></pattern></defs>';
+  var tit=opt.anon?('Station '+opt.anon):(st.name+' ('+st.land+')');
+  o+='<text x="'+x0+'" y="16" font-size="14" font-weight="700" fill="#13243b">'+esc(tit)+'</text>';
+  if(!opt.anon) o+='<text x="'+x0+'" y="32" font-size="11" fill="#56677c">'+gms(st.lat)+' / '+gms(st.lon,'O')+' · '+st.h+' m</text>';
+  var Tm=st.T.reduce(function(a,b){return a+b;},0)/12, Ps=st.P.reduce(function(a,b){return a+b;},0);
+  o+='<text x="'+x1+'" y="'+(opt.anon?16:32)+'" font-size="11.5" text-anchor="end" fill="#13243b"><tspan fill="#c62828" font-weight="700">'+fmt(Tm)+' °C</tspan>   <tspan fill="#1f5fbf" font-weight="700">'+Math.round(Ps)+' mm</tspan></text>';
+  // Füllflächen
+  if(opt.farbe!==false){
+    var N=10;
+    for(var m=0;m<11;m++){ for(var k=0;k<N;k++){
+      var f1=k/N,f2=(k+1)/N;
+      var ta=st.T[m]+(st.T[m+1]-st.T[m])*f1, tb=st.T[m]+(st.T[m+1]-st.T[m])*f2;
+      var pa=pe(st.P[m])+(pe(st.P[m+1])-pe(st.P[m]))*f1, pb=pe(st.P[m])+(pe(st.P[m+1])-pe(st.P[m]))*f2;
+      var xa=xm(m)+dx*f1, xb=xm(m)+dx*f2, ea=2*ta, eb=2*tb;
+      var mid=(pa+pb)/2-(ea+eb)/2;
+      if(mid>0){
+        var ca=Math.min(pa,100), cb=Math.min(pb,100);
+        o+='<polygon points="'+xa+','+yE(ea)+' '+xb+','+yE(eb)+' '+xb+','+yE(Math.max(cb,eb))+' '+xa+','+yE(Math.max(ca,ea))+'" fill="#4f8fe8" stroke="#4f8fe8" stroke-width=".3"/>';
+        if(pa>100||pb>100) o+='<polygon points="'+xa+','+yE(Math.max(100,ea))+' '+xb+','+yE(Math.max(100,eb))+' '+xb+','+yE(Math.max(pb,100))+' '+xa+','+yE(Math.max(pa,100))+'" fill="#123f9c" stroke="#123f9c" stroke-width=".3"/>';
+      } else {
+        o+='<polygon points="'+xa+','+yE(pa)+' '+xb+','+yE(pb)+' '+xb+','+yE(eb)+' '+xa+','+yE(ea)+'" fill="url(#'+uid+')" stroke="none"/>';
+      }
+    }}
+  }
+  // Raster und Achsen
+  for(var t=0;t<=50;t+=10){ var y=yT(t); o+='<line x1="'+x0+'" x2="'+x1+'" y1="'+y+'" y2="'+y+'" stroke="#dde4ea" stroke-width=".7"/><text x="'+(x0-5)+'" y="'+(y+4)+'" font-size="10.5" text-anchor="end" fill="#c62828">'+t+'</text>'; }
+  [0,20,40,60,80,100,200].forEach(function(p){ o+='<text x="'+(x1+5)+'" y="'+(yP(p)+4)+'" font-size="10.5" fill="#1f5fbf">'+p+'</text>'; });
+  o+='<line x1="'+x0+'" x2="'+x0+'" y1="'+yb+'" y2="'+yt+'" stroke="#c62828"/><line x1="'+x1+'" x2="'+x1+'" y1="'+yb+'" y2="'+yt+'" stroke="#1f5fbf"/><line x1="'+x0+'" x2="'+x1+'" y1="'+yb+'" y2="'+yb+'" stroke="#13243b"/>';
+  o+='<text x="'+(x0-5)+'" y="'+(yt-6)+'" font-size="10" text-anchor="end" fill="#c62828">°C</text><text x="'+(x1+5)+'" y="'+(yt-6)+'" font-size="10" fill="#1f5fbf">mm</text>';
+  for(var i=0;i<12;i++){ o+='<text x="'+xm(i)+'" y="'+(yb+14)+'" font-size="10.5" text-anchor="middle" fill="#13243b">'+MON[i]+'</text>'; if(i) o+='<line x1="'+(x0+i*dx)+'" x2="'+(x0+i*dx)+'" y1="'+yb+'" y2="'+(yb+4)+'" stroke="#13243b"/>'; }
+  // Kurven
+  o+='<polyline fill="none" stroke="#1f5fbf" stroke-width="2.2" points="'+st.P.map(function(p,i){return xm(i)+','+yP(p);}).join(' ')+'"/>';
+  o+='<polyline fill="none" stroke="#c62828" stroke-width="2.2" points="'+st.T.map(function(t,i){return xm(i)+','+yT(t);}).join(' ')+'"/>';
+  // Zenit
+  if(opt.zenit!==false){
+    zenitTage(st.lat).forEach(function(d){
+      var x=x0+((d-1)/365)*12*dx;
+      o+='<line x1="'+x+'" x2="'+x+'" y1="'+(yt-2)+'" y2="'+yb+'" stroke="#e0a800" stroke-dasharray="3 3" stroke-width="1"/>';
+      o+='<text x="'+x+'" y="'+(yt-6)+'" font-size="14" text-anchor="middle" fill="#e0a800">☀</text>';
+    });
+  }
+  var hz=humidZahl(st);
+  o+='<text x="'+x0+'" y="'+(H-6)+'" font-size="11" fill="#13243b">humide Monate: <tspan font-weight="700">'+(opt.anon?'?':hz)+'</tspan>'+(opt.anon?' (selbst zählen)':'')+'</text>';
+  return o+'</svg>';
+}
+
+diagramm.n=0;
+/* ================= Karte 1: Flug ================= */
+var map1=$('#map1'), ov1=$('#ov1'), zoomed=!!S.zoom;
+var VIEW_ALL=[-20,-38,75,74], VIEW_ZOOM=[2,-27,42,34];
+var route=ST.map(function(s){return [s.lon,s.lat];});
+var segL=[],totL=0;
+for(var i=1;i<route.length;i++){ var l=Math.hypot(route[i][0]-route[i-1][0],route[i][1]-route[i-1][1]); segL.push(l); totL+=l; }
+var stopT=[0]; (function(){ var a=0; segL.forEach(function(l){ a+=l; stopT.push(a/totL); }); })();
+function posAt(t){
+  var d=t*totL;
+  for(var i=0;i<segL.length;i++){ if(d<=segL[i]||i===segL.length-1){ var f=Math.min(1,d/segL[i]); return {lon:route[i][0]+(route[i+1][0]-route[i][0])*f, lat:route[i][1]+(route[i+1][1]-route[i][1])*f, hd:Math.atan2(route[i+1][0]-route[i][0], route[i+1][1]-route[i][1])*180/Math.PI}; } d-=segL[i]; }
+}
+function drawMap1(){
+  var v=zoomed?VIEW_ZOOM:VIEW_ALL, k=v[2]/75;
+  map1.setAttribute('viewBox',v.join(' '));
+  while(ov1.firstChild) ov1.removeChild(ov1.firstChild);
+  // Breitenkreise
+  [[0,'Äquator'],[23.44,'nördl. Wendekreis'],[-23.44,'südl. Wendekreis']].forEach(function(b){
+    el('line',{x1:-30,x2:70,y1:-b[0],y2:-b[0],stroke:b[0]?'#ffd23f':'#ffffff','stroke-width':.25*k,'stroke-dasharray':(1.2*k)+' '+(0.8*k),opacity:.9},ov1);
+    el('text',{x:v[0]+0.8*k,y:-b[0]-0.6*k,'font-size':1.8*k,fill:b[0]?'#ffd23f':'#fff','font-weight':700,'paint-order':'stroke',stroke:'#0b1b33','stroke-width':.35*k},ov1,b[1]+' ('+(b[0]?'23,4°':'0°')+')');
+  });
+  if($('#zonenChk').checked){
+    var gx=12.5,gw=15;
+    ZORD.forEach(function(zk){ var z=Z[zk];
+      el('rect',{x:gx,y:-z.to,width:gw,height:z.to-z.from,fill:z.col,opacity:.5,stroke:'#fff','stroke-width':.12*k},ov1).setAttribute('data-z',zk);
+      el('text',{x:gx+gw+0.6*k,y:-(z.from+z.to)/2+0.6*k,'font-size':1.65*k,fill:'#fff','font-weight':700,'paint-order':'stroke',stroke:'#0b1b33','stroke-width':.35*k},ov1,z.name);
+    });
+    el('text',{x:gx,y:-24.6,'font-size':1.4*k,fill:'#fff','paint-order':'stroke',stroke:'#0b1b33','stroke-width':.3*k},ov1,'Zonen entlang der Route (schematisch)');
+  }
+  el('polyline',{points:route.map(function(p){return p[0]+','+(-p[1]);}).join(' '),fill:'none',stroke:'#fff','stroke-width':.35*k,'stroke-dasharray':(.9*k)+' '+(.6*k)},ov1);
+  ST.forEach(function(s){
+    el('circle',{cx:s.lon,cy:-s.lat,r:.75*k,fill:Z[s.zone].col,stroke:'#fff','stroke-width':.3*k},ov1);
+    el('text',{x:s.lon-1.3*k,y:-s.lat+0.6*k,'font-size':1.7*k,'text-anchor':'end',fill:'#fff','font-weight':700,'paint-order':'stroke',stroke:'#0b1b33','stroke-width':.4*k},ov1,s.name);
+  });
+  var pl=el('g',{id:'plane'},ov1);
+  el('path',{d:'M0,-3 L0.5,-1.8 L0.5,-0.6 L3,0.8 L3,1.4 L0.5,0.6 L0.4,2.2 L1.3,2.9 L1.3,3.3 L0,2.9 L-1.3,3.3 L-1.3,2.9 L-0.4,2.2 L-0.5,0.6 L-3,1.4 L-3,0.8 L-0.5,-0.6 L-0.5,-1.8 Z',fill:'#fff',stroke:'#e4572e','stroke-width':.35},pl);
+  placePlane();
+}
+function placePlane(){
+  var t=+$('#flugpos').value/1000, p=posAt(t), k=(zoomed?VIEW_ZOOM:VIEW_ALL)[2]/75;
+  var pl=$('#plane'); if(pl) pl.setAttribute('transform','translate('+p.lon+','+(-p.lat)+') rotate('+p.hd+') scale('+(0.75*k)+')');
+  $('#posTxt').textContent=gms(p.lat)+' / '+gms(p.lon,'O');
+  var zk=zoneAt(p.lat);
+  $$('rect[data-z]',ov1).forEach(function(r){ r.setAttribute('opacity', r.getAttribute('data-z')===zk?.8:.4); });
+  showZone(zk);
+  $$('#stops button').forEach(function(b,i){ b.classList.toggle('on', Math.abs(stopT[i]-t)<0.004); });
+}
+var curZone=null, fotoIdx=0, diagOn=!!S.diag;
+function stationOf(zk){ return ST.filter(function(s){return s.zone===zk;})[0]; }
+function showZone(zk){
+  if(zk===curZone) return; curZone=zk; fotoIdx=0;
+  var z=Z[zk], st=stationOf(zk);
+  $('#pKopf').style.background=z.col; $('#pKopf').style.color=(zk==='wueste'||zk==='trocken')?'#13243b':'#fff';
+  $('#pName').textContent=z.name; $('#pLage').textContent='Station: '+st.name+', '+gms(st.lat);
+  $('#pBlick').textContent=z.blick;
+  var h=''; z.s.forEach(function(r){ h+='<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>'; });
+  h+='<tr><th>Zenitstände in '+st.name+'</th><td>'+zenitTage(st.lat).map(datumTxt).join(' und ')+'</td></tr>';
+  $('#pSteck').innerHTML=h;
+  showFoto();
+  $('#pDiag').innerHTML=diagramm(st);
+}
+function showFoto(){
+  var b=IMG[curZone][fotoIdx], img=$('#pImg');
+  $$('.fnav button').forEach(function(x,i){ x.classList.toggle('on',i===fotoIdx); });
+  img.style.opacity=0; $('#pErr').hidden=true;
+  img.onload=function(){ img.style.opacity=1; };
+  img.onerror=function(){ $('#pErr').hidden=false; };
+  img.src=F(b.f); img.alt=b.cap;
+  $('#pCap').textContent=b.cap;
+  $('#pCredit').innerHTML='Foto: '+esc(b.a)+', <a href="'+LIC[b.l]+'" target="_blank" rel="noopener">'+b.l+'</a>, via <a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(b.f)+'" target="_blank" rel="noopener">Wikimedia Commons</a>';
+}
+$$('.fnav button').forEach(function(b){ b.addEventListener('click',function(){ fotoIdx=+b.getAttribute('data-f'); showFoto(); }); });
+function setDiag(){ $('#pDiag').hidden=!diagOn; $('#diagBtn').classList.toggle('on',diagOn); $('#diagBtn').textContent=diagOn?'📊 Klimadiagramm ausblenden':'📊 Klimadiagramm einblenden'; }
+$('#diagBtn').addEventListener('click',function(){ diagOn=!diagOn; S.diag=diagOn; save(); setDiag(); });
+ST.forEach(function(s,i){ var b=document.createElement('button'); b.type='button'; b.textContent=(i+1)+' '+s.name; b.addEventListener('click',function(){ stopPlay(); $('#flugpos').value=Math.round(stopT[i]*1000); S.flugpos=$('#flugpos').value; save(); placePlane(); }); $('#stops').appendChild(b); });
+$('#flugpos').addEventListener('input',function(){ stopPlay(); placePlane(); });
+$('#zonenChk').addEventListener('change',drawMap1);
+function setZoomBtn(){ $('#zoomBtn').textContent=zoomed?'🌍 Ganz Afrika zeigen':'🔍 Flugroute heranzoomen'; }
+$('#zoomBtn').addEventListener('click',function(){ zoomed=!zoomed; S.zoom=zoomed; save(); setZoomBtn(); drawMap1(); });
+var timer=null, pauseUntil=0;
+function stopPlay(){ if(timer){ clearInterval(timer); timer=null; } $('#play').textContent='▶ Flug starten'; $('#play').classList.remove('on'); }
+$('#play').addEventListener('click',function(){
+  if(timer){ stopPlay(); return; }
+  var r=$('#flugpos'); if(+r.value>=1000) r.value=0;
+  $('#play').textContent='⏸ Pause'; $('#play').classList.add('on');
+  timer=setInterval(function(){
+    var now=Date.now(); if(now<pauseUntil) return;
+    var v=+r.value, nv=Math.min(1000,v+2);
+    stopT.forEach(function(t){ var p=Math.round(t*1000); if(v<p && nv>=p){ nv=p; pauseUntil=now+2200; } });
+    r.value=nv; S.flugpos=nv; placePlane();
+    if(nv>=1000){ save(); stopPlay(); }
+  },60);
+});
+
+/* ================= Karte 2: Zenit & ITC ================= */
+var ov2=$('#ov2');
+function drawMap2(){
+  var d=+$('#tag').value, k=1, dec=decl(d), rm=regenMitte(d), m=tag2datum(d).m;
+  $('#datumTxt').textContent=datumTxt(d)+'  ·  Sonne im Zenit über '+fmt(Math.abs(dec))+'° '+(dec>=0?'N':'S');
+  while(ov2.firstChild) ov2.removeChild(ov2.firstChild);
+  var gr=el('defs',{},ov2), lg=el('linearGradient',{id:'rg',x1:0,y1:0,x2:0,y2:1},gr);
+  el('stop',{offset:0,'stop-color':'#3c8cff','stop-opacity':0},lg); el('stop',{offset:.5,'stop-color':'#3c8cff','stop-opacity':.6},lg); el('stop',{offset:1,'stop-color':'#3c8cff','stop-opacity':0},lg);
+  el('rect',{x:-25,y:-(rm+4.5),width:90,height:9,fill:'url(#rg)'},ov2);
+  el('text',{x:54,y:-rm+0.6,'text-anchor':'end','font-size':1.8,fill:'#fff','font-weight':700,'paint-order':'stroke',stroke:'#0b3a80','stroke-width':.4},ov2,'ITC / Regengürtel');
+  [[0,'Äquator'],[23.44,'Wendekreis'],[-23.44,'Wendekreis']].forEach(function(b){
+    el('line',{x1:-30,x2:70,y1:-b[0],y2:-b[0],stroke:'#fff','stroke-width':.2,'stroke-dasharray':'1 .8',opacity:.7},ov2);
+    el('text',{x:-19.3,y:-b[0]-.5,'font-size':1.5,fill:'#fff','paint-order':'stroke',stroke:'#0b1b33','stroke-width':.3},ov2,b[1]);
+  });
+  el('line',{x1:-30,x2:70,y1:-dec,y2:-dec,stroke:'#ffd23f','stroke-width':.5},ov2);
+  el('text',{x:-19.3,y:-dec+2.2,'font-size':2.6,fill:'#ffd23f','paint-order':'stroke',stroke:'#0b1b33','stroke-width':.3},ov2,'☀');
+  el('text',{x:-16.6,y:-dec+1.9,'font-size':1.6,fill:'#ffd23f','font-weight':700,'paint-order':'stroke',stroke:'#0b1b33','stroke-width':.3},ov2,'Zenitstand');
+  ST.forEach(function(s){
+    var hu=humid(s,m);
+    el('circle',{cx:s.lon,cy:-s.lat,r:1,fill:hu?'#2f7de1':'#f0a020',stroke:'#fff','stroke-width':.3},ov2);
+    el('text',{x:s.lon+1.5,y:-s.lat+.6,'font-size':1.6,fill:'#fff','font-weight':700,'paint-order':'stroke',stroke:'#0b1b33','stroke-width':.35},ov2,s.name+': '+Math.round(s.P[m])+' mm');
+  });
+  drawSonne(d,dec,m);
+}
+function drawSonne(d,dec,m){
+  var sv=$('#sonne'); sv.innerHTML='';
+  var x0=30,x1=400,yb=170,lat0=-30,lat1=30;
+  function X(l){ return x0+(l-lat0)/(lat1-lat0)*(x1-x0); }
+  el('text',{x:10,y:18,'font-size':13,'font-weight':700,fill:'#13243b'},sv,'Mittagssonne entlang des Meridians (Schnitt S–N)');
+  el('rect',{x:x0,y:yb,width:x1-x0,height:14,fill:'#9c7b4f'},sv);
+  [-23.44,0,23.44].forEach(function(l){ el('line',{x1:X(l),x2:X(l),y1:yb,y2:yb+20,stroke:'#13243b','stroke-width':1},sv); el('text',{x:X(l),y:yb+32,'font-size':10,'text-anchor':'middle',fill:'#13243b'},sv,l===0?'0°':(l>0?'23,4° N':'23,4° S')); });
+  var xs=X(dec);
+  el('circle',{cx:xs,cy:38,r:11,fill:'#ffd23f',stroke:'#e0a800'},sv);
+  el('line',{x1:xs,x2:xs,y1:50,y2:yb,stroke:'#e0a800','stroke-width':2.5},sv);
+  el('text',{x:xs+14,y:44,'font-size':10.5,fill:'#9a5b00'},sv,'90°');
+  ST.forEach(function(s){
+    var h=90-Math.abs(s.lat-dec), x=X(s.lat), L=70, a=h*Math.PI/180;
+    var dir=(s.lat>dec)?-1:1; // Sonne steht südlich -> Strahl kommt von Süden
+    var xa=x+dir*L*Math.cos(a), ya=yb-L*Math.sin(a);
+    el('line',{x1:xa,y1:ya,x2:x,y2:yb,stroke:Z[s.zone].col,'stroke-width':2},sv);
+    el('circle',{cx:x,cy:yb,r:3.5,fill:Z[s.zone].col,stroke:'#13243b'},sv);
+  });
+  el('text',{x:10,y:222,'font-size':10.5,fill:'#56677c'},sv,'Je steiler die Strahlen, desto mehr Energie pro Fläche.');
+  var t='<tr><th>Station</th><th>Breite</th><th>Mittagssonne</th><th>'+MONL[m]+'</th></tr>';
+  ST.forEach(function(s){ var h=90-Math.abs(s.lat-dec); t+='<tr><td><i class="zdot" style="background:'+Z[s.zone].col+'"></i>'+s.name+'</td><td>'+fmt(s.lat)+'° N</td><td>'+fmt(h)+'°</td><td>'+Math.round(s.P[m])+' mm · '+(humid(s,m)?'<b style="color:#1f5fbf">humid</b>':'<b style="color:#b06d00">arid</b>')+'</td></tr>'; });
+  $('#zTab').innerHTML=t;
+}
+$('#tag').addEventListener('input',function(){ stopJahr(); drawMap2(); });
+var jt=null;
+function stopJahr(){ if(jt){ clearInterval(jt); jt=null; } $('#jahrPlay').textContent='▶ Jahr abspielen'; $('#jahrPlay').classList.remove('on'); }
+$('#jahrPlay').addEventListener('click',function(){
+  if(jt){ stopJahr(); return; }
+  $('#jahrPlay').textContent='⏸ Pause'; $('#jahrPlay').classList.add('on');
+  jt=setInterval(function(){ var r=$('#tag'), v=+r.value+2; if(v>365) v=1; r.value=v; S.tag=v; drawMap2(); },70);
+});
+
+/* ================= Hadley-Schema ================= */
+function drawHadley(){
+  var sv=$('#hadley'), g=function(t,a,x){ return el(t,a,sv,x); };
+  g('defs',{}).innerHTML='<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#13243b"/></marker><marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#1f5fbf"/></marker>';
+  g('rect',{x:0,y:0,width:640,height:250,fill:'#eef5fc'});
+  g('rect',{x:20,y:200,width:600,height:22,fill:'#c9b27c'});
+  g('rect',{x:250,y:200,width:140,height:22,fill:'#1e7b3a'});
+  g('rect',{x:180,y:200,width:70,height:22,fill:'#9ab84a'}); g('rect',{x:390,y:200,width:70,height:22,fill:'#9ab84a'});
+  g('text',{x:320,y:240,'text-anchor':'middle','font-size':12,fill:'#13243b'},'Äquator');
+  g('text',{x:60,y:240,'text-anchor':'middle','font-size':12,fill:'#13243b'},'ca. 30° S');
+  g('text',{x:580,y:240,'text-anchor':'middle','font-size':12,fill:'#13243b'},'ca. 30° N');
+  // Wolken + Regen
+  g('ellipse',{cx:320,cy:70,rx:58,ry:24,fill:'#fff',stroke:'#9aa9b8'}); g('ellipse',{cx:292,cy:88,rx:40,ry:20,fill:'#fff',stroke:'#9aa9b8'}); g('ellipse',{cx:350,cy:90,rx:42,ry:19,fill:'#fff',stroke:'#9aa9b8'});
+  for(var i=0;i<7;i++) g('line',{x1:280+i*13,y1:112,x2:274+i*13,y2:150,stroke:'#1f5fbf','stroke-width':2,'stroke-dasharray':'6 5'});
+  g('text',{x:320,y:28,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#13243b'},'ITC: Aufsteigen, Wolken, Zenitalregen');
+  // Kreislauf
+  g('path',{d:'M320,185 L320,120',stroke:'#c62828','stroke-width':3,fill:'none','marker-end':'url(#ar)'});
+  g('path',{d:'M380,48 C460,40 540,45 575,70',stroke:'#13243b','stroke-width':2.5,fill:'none','marker-end':'url(#ar)'});
+  g('path',{d:'M260,48 C180,40 100,45 65,70',stroke:'#13243b','stroke-width':2.5,fill:'none','marker-end':'url(#ar)'});
+  g('path',{d:'M580,80 L580,175',stroke:'#13243b','stroke-width':2.5,fill:'none','marker-end':'url(#ar)'});
+  g('path',{d:'M60,80 L60,175',stroke:'#13243b','stroke-width':2.5,fill:'none','marker-end':'url(#ar)'});
+  g('path',{d:'M565,190 L345,190',stroke:'#1f5fbf','stroke-width':3,fill:'none','marker-end':'url(#arb)'});
+  g('path',{d:'M75,190 L295,190',stroke:'#1f5fbf','stroke-width':3,fill:'none','marker-end':'url(#arb)'});
+  g('text',{x:455,y:183,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#1f5fbf'},'Nordostpassat (trocken)');
+  g('text',{x:185,y:183,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#1f5fbf'},'Südostpassat (trocken)');
+  g('text',{x:520,y:125,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#c62828'},'Absinken: Hoch');
+  g('text',{x:520,y:141,'text-anchor':'middle','font-size':11.5,fill:'#13243b'},'warm, trocken → Wüste');
+  g('text',{x:120,y:125,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#c62828'},'Absinken: Hoch');
+  g('text',{x:120,y:141,'text-anchor':'middle','font-size':11.5,fill:'#13243b'},'warm, trocken → Wüste');
+  g('text',{x:320,y:214,'text-anchor':'middle','font-size':11,fill:'#fff','font-weight':700},'Regenwald');
+  g('text',{x:420,y:214,'text-anchor':'middle','font-size':11,fill:'#13243b'},'Savannen');
+  g('text',{x:220,y:214,'text-anchor':'middle','font-size':11,fill:'#13243b'},'Savannen');
+  g('text',{x:540,y:214,'text-anchor':'middle','font-size':11,fill:'#13243b'},'Wüste');
+  g('text',{x:100,y:214,'text-anchor':'middle','font-size':11,fill:'#13243b'},'Wüste');
+  g('text',{x:330,y:165,'font-size':11,fill:'#c62828'},'Erwärmung, Aufsteigen');
+}
+
+/* ================= Profil ================= */
+function drawProfil(){
+  var sv=$('#profil'); sv.innerHTML='';
+  var g=function(t,a,x){ return el(t,a,sv,x); };
+  var xs=[20,196,372,548,724,880], yb=190;
+  g('text',{x:20,y:20,'font-size':14,'font-weight':700,fill:'#13243b'},'Profil von Süden (Äquator) nach Norden (Wendekreis), schematisch');
+  g('text',{x:20,y:38,'font-size':11.5,fill:'#56677c'},'Balken: Zahl der humiden Monate an der Beispielstation');
+  ZORD.forEach(function(zk,i){
+    var z=Z[zk], st=stationOf(zk), x=xs[i], w=xs[i+1]-x, cx=x+w/2;
+    g('rect',{x:x,y:yb,width:w,height:14,fill:z.col});
+    g('text',{x:cx,y:yb+32,'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:'#13243b'},z.name.replace(' (Sahel)','').replace(' (Sahara)',''));
+    g('text',{x:cx,y:yb+48,'text-anchor':'middle','font-size':11,fill:'#56677c'},st.name+', '+fmt(st.lat,0)+'° N');
+    var hz=humidZahl(st), bh=hz*5;
+    g('rect',{x:cx-28,y:yb+56,width:56,height:0,fill:'none'});
+    g('rect',{x:x+6,y:48,width:w-12,height:8,fill:'#e7edf3',rx:3});
+    g('rect',{x:x+6,y:48,width:(w-12)*hz/12,height:8,fill:'#2f7de1',rx:3});
+    g('text',{x:cx,y:72,'text-anchor':'middle','font-size':11.5,fill:'#1f5fbf','font-weight':700},hz+' humide Monate · '+Math.round(st.P.reduce(function(a,b){return a+b;},0))+' mm');
+    var gt=el('g',{},sv);
+    if(zk==='regen'){
+      [[0.12,92],[0.3,108],[0.5,88],[0.7,102],[0.88,80]].forEach(function(p){ var tx=x+w*p[0], th=p[1];
+        el('rect',{x:tx-3,y:yb-th,width:6,height:th,fill:'#6d4c2f'},gt); el('ellipse',{cx:tx,cy:yb-th,rx:20,ry:13,fill:'#1e6b30'},gt); });
+      [[0.2,55],[0.6,50],[0.8,45],[0.4,60]].forEach(function(p){ var tx=x+w*p[0]; el('ellipse',{cx:tx,cy:yb-p[1],rx:16,ry:11,fill:'#2e8b3f'},gt); });
+      for(var j=0;j<14;j++) el('ellipse',{cx:x+8+j*12,cy:yb-8,rx:8,ry:8,fill:'#3fa34d'},gt);
+    } else if(zk==='feucht'){
+      for(var j=0;j<34;j++){ var gx=x+4+j*5; el('line',{x1:gx,y1:yb,x2:gx+2,y2:yb-34-(j%3)*5,stroke:'#86b83f','stroke-width':2},gt); }
+      [[0.22,70],[0.62,62],[0.85,56]].forEach(function(p){ var tx=x+w*p[0]; el('rect',{x:tx-2.5,y:yb-p[1],width:5,height:p[1],fill:'#6d4c2f'},gt); el('ellipse',{cx:tx,cy:yb-p[1],rx:18,ry:12,fill:'#3d8b3a'},gt); });
+    } else if(zk==='trocken'){
+      for(var j=0;j<34;j++){ var gx=x+4+j*5; el('line',{x1:gx,y1:yb,x2:gx+1.5,y2:yb-18-(j%3)*3,stroke:'#c8b048','stroke-width':1.8},gt); }
+      var bx=x+w*0.3; el('path',{d:'M'+(bx-9)+','+yb+' L'+(bx-6)+','+(yb-45)+' L'+(bx+6)+','+(yb-45)+' L'+(bx+9)+','+yb+' Z',fill:'#8a6a4a'},gt);
+      el('path',{d:'M'+(bx-6)+','+(yb-45)+' l-12,-12 M'+bx+','+(yb-45)+' l0,-16 M'+(bx+6)+','+(yb-45)+' l12,-12',stroke:'#8a6a4a','stroke-width':3,fill:'none'},gt);
+      el('ellipse',{cx:x+w*0.72,cy:yb-42,rx:16,ry:10,fill:'#7c9a3c'},gt); el('rect',{x:x+w*0.72-2,y:yb-42,width:4,height:42,fill:'#6d4c2f'},gt);
+    } else if(zk==='dorn'){
+      for(var j=0;j<16;j++){ var gx=x+6+j*10; el('line',{x1:gx,y1:yb,x2:gx+1,y2:yb-9,stroke:'#b8a050','stroke-width':1.6},gt); }
+      [[0.3,36],[0.75,30]].forEach(function(p){ var tx=x+w*p[0]; el('path',{d:'M'+tx+','+yb+' L'+tx+','+(yb-p[1])+' M'+tx+','+(yb-p[1]+8)+' l-10,-8 M'+tx+','+(yb-p[1]+8)+' l10,-8',stroke:'#6d4c2f','stroke-width':2.5,fill:'none'},gt); el('ellipse',{cx:tx,cy:yb-p[1]-3,rx:22,ry:5,fill:'#8a9a40'},gt); });
+    } else {
+      el('path',{d:'M'+x+','+yb+' Q'+(x+40)+','+(yb-40)+' '+(x+80)+','+yb+' Q'+(x+115)+','+(yb-28)+' '+(x+156)+','+yb+' Z',fill:'#e8c27a',stroke:'#c79a4a'},gt);
+    }
+  });
+  g('text',{x:20,y:yb+70,'font-size':11.5,fill:'#13243b'},'← Äquator: ITC fast ganzjährig nahe, viel Regen');
+  g('text',{x:880,y:yb+70,'font-size':11.5,'text-anchor':'end',fill:'#13243b'},'Wendekreis: absinkende Luft, Passat, kaum Regen →');
+}
+
+/* ================= Diagramm-Galerie ================= */
+function drawGrid(){
+  var o=''; ST.forEach(function(s){ o+='<figure>'+diagramm(s,{zenit:$('#zChk').checked,farbe:$('#hChk').checked})+'<figcaption><i class="zdot" style="background:'+Z[s.zone].col+'"></i>'+Z[s.zone].name+'</figcaption></figure>'; });
+  $('#dgrid').innerHTML=o;
+}
+$('#zChk').addEventListener('change',drawGrid); $('#hChk').addEventListener('change',drawGrid);
+
+/* ================= Selbstcheck ================= */
+// Reihenfolge der Diagramme (A–E) und feste Optionsliste so gewählt, dass die Lösungspositionen 5,2,4,1,3 lauten
+var OPT=[['dorn','Dornsavanne'],['wueste','Wüste'],['feucht','Feuchtsavanne'],['regen','Tropischer Regenwald'],['trocken','Trockensavanne']];
+var QORD=['sar','fay','kis','abe','ban'];
+function drawQuiz(){
+  var o='';
+  QORD.forEach(function(id,i){ var st=ST.filter(function(s){return s.id===id;})[0], L='ABCDE'[i];
+    o+='<figure>'+diagramm(st,{anon:L,zenit:false})+'<figcaption><label>Station '+L+': <select data-s="q1_'+L+'" data-l="'+st.zone+'" aria-label="Zone für Station '+L+'"><option value="">– wählen –</option>'+OPT.map(function(p){return '<option value="'+p[0]+'">'+p[1]+'</option>';}).join('')+'</select></label></figcaption></figure>';
+  });
+  $('#quizgrid').innerHTML=o;
+  var pos=QORD.map(function(id){ var z=ST.filter(function(s){return s.id===id;})[0].zone; for(var j=0;j<OPT.length;j++) if(OPT[j][0]===z) return j+1; });
+  var ident=pos.every(function(p,i){return p===i+1;}), folge=false;
+  for(var j=1;j<pos.length;j++) if(Math.abs(pos[j]-pos[j-1])===1) folge=true;
+  console.assert(!ident && !folge,'Zuordnung: Lösungspositionen ungünstig',pos);
+}
+function fb(id,ok,txt){ var f=$(id); f.hidden=false; f.className='fb '+(ok?'ok':'falsch'); f.innerHTML=txt; }
+$('#check1').addEventListener('click',function(){
+  var n=0,leer=0,falsch=[];
+  $$('#quizgrid select').forEach(function(s){ s.classList.remove('ok','falsch'); if(!s.value){ leer++; return; } if(s.value===s.getAttribute('data-l')){ n++; s.classList.add('ok'); } else { s.classList.add('falsch'); falsch.push(s); } });
+  var tips={regen:'fast alle Monate humid',feucht:'nur wenige aride Monate im Nordwinter',trocken:'eine Regenzeit von etwa einem halben Jahr',dorn:'nur zwei bis vier humide Monate im Hochsommer',wueste:'kein einziger humider Monat'};
+  if(n===5) fb('#fb1',true,'Alle fünf richtig! Du erkennst die Zonen an der Zahl der humiden Monate.');
+  else fb('#fb1',false,n+' von 5 richtig'+(leer?(', '+leer+' noch offen'):'')+'. '+(falsch.length?'Tipp für die rot markierten: Zähle die humiden Monate. Die richtige Zone hat '+falsch.map(function(s){return '<i>'+tips[s.getAttribute('data-l')]+'</i>';}).join('; ')+'.':''));
+});
+$('#check2').addEventListener('click',function(){
+  var v=(S.q2||'');
+  if(v==='b') fb('#fb2',true,'Richtig! Zenitstand allein bringt keinen Regen. Entscheidend ist, ob die ITC (aufsteigende Luft) den Ort erreicht. Faya-Largeau liegt fast ganzjährig im Bereich absinkender Luft und trockener Passate.');
+  else if(v==='a') fb('#fb2',false,'Noch nicht. Bei Zenitstand steht die Sonne senkrecht (90°) – höher geht es nicht, und es ist dort sehr heiß. Überlege, was über Faya-Largeau mit der Luft passiert.');
+  else if(v==='c') fb('#fb2',false,'Noch nicht. Regen entsteht nicht aus Flüssen vor Ort, sondern aus feuchter Luft, die aufsteigt. Wo steigt in den Tropen Luft auf – und reicht das bis 18° N?');
+  else fb('#fb2',false,'Wähle zuerst eine Antwort aus.');
+});
+$('#check3').addEventListener('click',function(){
+  var v=(S.q3||'');
+  if(v==='1') fb('#fb3',true,'Richtig! Am 21. Juni steht die Sonne über dem nördlichen Wendekreis im Zenit, danach wandert sie wieder nach Süden.');
+  else if(v==='2') fb('#fb3',false,'Noch nicht. Zwei Zenitstände haben Orte zwischen den Wendekreisen. Auf dem Wendekreis selbst „wendet“ die Sonne – wie oft kommt sie dort an?');
+  else if(v==='0') fb('#fb3',false,'Noch nicht. Der Wendekreis ist genau die nördlichste Breite, an der die Sonne gerade noch senkrecht stehen kann.');
+  else fb('#fb3',false,'Wähle zuerst eine Antwort aus.');
+});
+function ma(){ $('#ma4').hidden=!($('#a4').value.trim().length>40); }
+$('#a4').addEventListener('input',ma);
+
+/* ================= Quellen ================= */
+function drawQuellen(){
+  var t='<tr><th>Zone</th><th>Bild</th><th>Urheber</th><th>Lizenz</th></tr>';
+  ZORD.forEach(function(zk){ IMG[zk].forEach(function(b){
+    t+='<tr><td>'+Z[zk].name+'</td><td><a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(b.f)+'" target="_blank" rel="noopener">'+esc(b.f.replace(/_/g,' '))+'</a></td><td>'+esc(b.a)+'</td><td><a href="'+LIC[b.l]+'" target="_blank" rel="noopener">'+b.l+'</a></td></tr>'; }); });
+  t+='<tr><td>Karten</td><td><a href="https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans.jpg" target="_blank" rel="noopener">Whole world - land and oceans.jpg</a> (Blue Marble)</td><td>NASA Earth Observatory / NASA Goddard Space Flight Center</td><td><a href="'+LIC.gemeinfrei+'" target="_blank" rel="noopener">gemeinfrei</a></td></tr>';
+  $('#qTab').innerHTML=t;
+  $('#qKlima').innerHTML=ST.map(function(s){ return '<li><b>'+s.name+'</b>: '+esc(s.q)+'</li>'; }).join('');
+}
+
+/* ================= Navigation, Vollbild, Druck ================= */
+$$('[data-weiter]').forEach(function(b){ b.addEventListener('click',function(){ var z=document.getElementById(b.getAttribute('data-weiter')); if(z) z.scrollIntoView({behavior:'smooth',block:'start'}); }); });
+var fs=$('#fsBtn'), de=document.documentElement, inFrame=false;
+try{ inFrame=window.self!==window.top; }catch(e){ inFrame=true; }
+var touch=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var canFs=!!(de.requestFullscreen||de.webkitRequestFullscreen);
+if(inFrame){ fs.textContent='⛶ Großansicht'; fs.title='In eigenem Fenster öffnen'; fs.addEventListener('click',function(){ var w=null; try{ w=window.open(location.href,'_blank'); }catch(e){} if(!w) alert('Das neue Fenster wurde blockiert. Bitte Pop-ups erlauben.'); }); }
+else if(canFs&&!touch){ fs.addEventListener('click',function(){ try{ if(document.fullscreenElement||document.webkitFullscreenElement){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); } else { (de.requestFullscreen||de.webkitRequestFullscreen).call(de); } }catch(e){} }); }
+else fs.hidden=true;
+$('#printBtn').addEventListener('click',function(){ diagOn=true; setDiag(); window.print(); });
+$$('image.welt').forEach(function(im){ im.addEventListener('error',function(){ var e=im.closest('.mapwrap').querySelector('.maperr'); if(e) e.hidden=false; }); });
+
+/* ================= Start ================= */
+drawQuiz();
+bindStore();
+setZoomBtn(); setDiag();
+drawMap1(); drawMap2(); drawHadley(); drawProfil(); drawGrid(); drawQuellen(); ma();
+})();
+</script>
+</body>
+</html>
