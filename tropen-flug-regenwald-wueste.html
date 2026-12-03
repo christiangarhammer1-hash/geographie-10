@@ -630,7 +630,7 @@ function drawMap1(){
       el('rect',{x:gx,y:-z.to,width:gw,height:z.to-z.from,fill:z.col,opacity:.5,stroke:'#fff','stroke-width':.12*k},ov1).setAttribute('data-z',zk);
       el('text',{x:gx+gw+0.6*k,y:-(z.from+z.to)/2+0.6*k,'font-size':1.65*k,fill:'#fff','font-weight':700,'paint-order':'stroke',stroke:'#0b1b33','stroke-width':.35*k},ov1,z.name);
     });
-    el('text',{x:gx,y:-24.6,'font-size':1.4*k,fill:'#fff','paint-order':'stroke',stroke:'#0b1b33','stroke-width':.3*k},ov1,'Zonen entlang der Route (schematisch)');
+    el('text',{x:gx,y:6+2*k,'font-size':1.4*k,fill:'#fff','paint-order':'stroke',stroke:'#0b1b33','stroke-width':.3*k},ov1,'Zonen entlang der Route (schematisch)');
   }
   el('polyline',{points:route.map(function(p){return p[0]+','+(-p[1]);}).join(' '),fill:'none',stroke:'#fff','stroke-width':.35*k,'stroke-dasharray':(.9*k)+' '+(.6*k)},ov1);
   ST.forEach(function(s){
