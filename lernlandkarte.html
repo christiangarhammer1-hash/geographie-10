@@ -95,6 +95,8 @@ svg.route{display:block;width:100%;height:auto;margin-top:.2rem}
 .werkzeug{display:flex;align-items:center;gap:.7rem;margin:.4rem 0 .2rem;padding:.55rem .8rem;background:rgba(255,255,255,.85);border:2px dashed var(--live);border-radius:12px;text-decoration:none;color:var(--ink);min-height:44px}
 .werkzeug:hover{background:#fff}
 .werkzeug b{color:var(--live)}
+.skriptleiste{border-color:#1b2f8a}
+.skriptleiste b{color:#1b2f8a}
 .route-liste{display:none;list-style:none;margin:.4rem 0 0;padding:0}
 .route-liste a{display:flex;align-items:center;gap:.7rem;padding:.45rem .6rem;margin:.3rem 0;background:rgba(255,255,255,.88);border-radius:10px;text-decoration:none;color:var(--ink);min-height:48px}
 .route-liste .rn{flex:none;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:800;display:grid;place-items:center}
@@ -166,6 +168,10 @@ svg.route{display:block;width:100%;height:auto;margin-top:.2rem}
 .oeffnen{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.25rem .9rem;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem}
 .oeffnen:hover{background:#24406a}
 .offline{font-size:.8rem;color:var(--hint);background:var(--hint-bg);border-radius:8px;padding:.3rem .55rem;max-width:12rem;line-height:1.3}
+.heftbtn{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;padding:.25rem .75rem;border-radius:10px;border:1.5px solid #1b2f8a;color:#1b2f8a;background:#f3f6fd;text-decoration:none;font-weight:700;font-size:.88rem}
+.heftbtn:hover{background:#e4ebfb}
+.skriptbtn{margin-top:.45rem;background:#1b2f8a;border-color:#1b2f8a}
+.skriptbtn:hover{background:#2a43ad}
 .erl{display:flex;align-items:center;gap:.35rem;font-size:.85rem;min-height:44px;cursor:pointer}
 .erl input{width:1.25rem;height:1.25rem;accent-color:var(--done)}
 .leer{color:var(--mut);font-style:italic;font-size:.92rem;background:#f4f6f8;border-radius:10px;padding:.7rem .8rem;margin:0}
@@ -243,6 +249,7 @@ button.printbtn:hover{color:var(--ink);border-color:var(--ink)}
     <svg class="route" id="route" viewBox="0 0 1000 300" role="group" aria-label="Lernbereiche als Stationen einer Reise"></svg>
     <ol class="route-liste" id="routeListe"></ol>
     <a class="werkzeug" href="#lb1">🧰 <span><b>Werkzeugkasten (LB 1): Geographische Arbeitstechniken</b> – begleitet dich durch alle Stationen: Karten, Klimadiagramme, Diagramme, Blockbilder, Profile</span></a>
+    <a class="werkzeug skriptleiste" id="skriptLeiste" href="#" target="_blank" rel="noopener">📖 <span><b>Skript: alle Hefteinträge</b> – zu jedem Arbeitsblatt der Hefteintrag in Handschrift, zum Lernen und Ausdrucken</span></a>
   </section>
 
   <div class="filter" role="search">
@@ -269,9 +276,11 @@ button.printbtn:hover{color:var(--ink);border-color:var(--ink)}
    lb: Lernbereich (2–7) | typ: ab, info, ani, pa | datum: JJJJ-MM-TT
    url: Dateiname im Repository (leer = nicht online, dann "ort" angeben)
    skills: Schlüssel aus SKILLS (LB 1), in denen das Material trainiert
+   heft: Anker des Hefteintrags in skript.html (z. B. "he-passat"), leer = keiner
    ===================================================================== */
 var STAND = "2026-12-03";
 var BASIS = "https://christiangarhammer1-hash.github.io/geographie-10/";
+var SKRIPT = "skript.html";
 
 var LB = [
   {nr:2, titel:"Leben in der Einen Welt", kurz:"Eine Welt", std:"ca. 6 Std.", status:"fertig",
@@ -321,31 +330,31 @@ var MATERIAL = [
   {id:"entwicklung-messen", lb:2, typ:"ab", datum:"2026-09-28", min:null,
    titel:"Wie kann man Entwicklung messen?",
    text:"Einstieg in den Lernbereich: Was bedeutet „Entwicklung“ und woran kann man sie ablesen? Mit Hefteintrag.",
-   url:"", ort:"im Klassen-Team", tags:"Entwicklungsstand Indikatoren Hefteintrag", skills:["diagr"]},
+   url:"", ort:"im Klassen-Team", tags:"Entwicklungsstand Indikatoren Hefteintrag", skills:["diagr"], heft:"he-entwicklung-messen"},
   {id:"merkmale-el", lb:2, typ:"ab", datum:"2026-10-08", min:60,
    titel:"Entwicklung messen – Merkmale von Ländern mit niedrigem Entwicklungsstand",
    text:"Gesundheit, Bildung, Wirtschaft: Welche Kennzahlen gibt es – und wie gut taugen sie? Mit Ländervergleich und Streudiagramm.",
-   url:"merkmale-el.html", tags:"HDI BNE Lebenserwartung Alphabetisierung Indikatoren", skills:["diagr","karten"]},
+   url:"merkmale-el.html", tags:"HDI BNE Lebenserwartung Alphabetisierung Indikatoren", skills:["diagr","karten"], heft:"he-merkmale"},
   {id:"entwicklungshilfe", lb:2, typ:"ab", datum:"2026-10-13", min:60,
    titel:"Entwicklungshilfe oder Entwicklungszusammenarbeit?",
    text:"Was ist der Unterschied – und was passiert, wenn die USA ihre Hilfe streichen? Stationen mit Szenario-Rechner und zwei Fallbeispielen.",
-   url:"entwicklungshilfe.html", tags:"USAID ODA Entwicklungszusammenarbeit GIZ Ruanda", skills:["diagr","recherche"]},
+   url:"entwicklungshilfe.html", tags:"USAID ODA Entwicklungszusammenarbeit GIZ Ruanda", skills:["diagr","recherche"], heft:"he-ez"},
   {id:"erde-3d", lb:3, typ:"ani", datum:"2026-10-22", min:null,
    titel:"Erde 3D: Klima, globale Zirkulation und Jahreszeiten",
    text:"Dreh die Erde selbst: Beleuchtung, Jahreszeiten und die großen Windsysteme als 3D-Modell.",
-   url:"erde_klima_3d.html", tags:"Globus Beleuchtung Jahreszeiten Zirkulation", skills:["satellit","karten"]},
+   url:"erde_klima_3d.html", tags:"Globus Beleuchtung Jahreszeiten Zirkulation", skills:["satellit","karten"], heft:"he-beleuchtung"},
   {id:"beleuchtung", lb:3, typ:"ab", datum:"2026-10-22", min:30,
    titel:"Tag, Nacht, Jahreszeiten und Temperatur",
    text:"Wie hängen Beleuchtung, Einstrahlungswinkel und Temperatur zusammen? Mit Temperaturkarte und Bildern aus dem 3D-Modell.",
-   url:"erde_beleuchtung_temperatur.html", tags:"Einstrahlung Einfallswinkel Temperatur Strahlung thermische Zonen", skills:["karten"]},
+   url:"erde_beleuchtung_temperatur.html", tags:"Einstrahlung Einfallswinkel Temperatur Strahlung thermische Zonen", skills:["karten"], heft:"he-beleuchtung"},
   {id:"klimazonen", lb:3, typ:"ab", datum:"2026-11-16", min:45,
    titel:"Klima- und Vegetationszonen der Erde",
    text:"Klick dich um die Welt: An neun Orten Klimadiagramm und Vegetation der richtigen Zone zuordnen.",
-   url:"", ort:"im Klassen-Team (mit Schulbuchkarten)", tags:"Klimazonen Vegetationszonen Klimadiagramm Weltkarte", skills:["klimadia","satellit"]},
+   url:"", ort:"im Klassen-Team (mit Schulbuchkarten)", tags:"Klimazonen Vegetationszonen Klimadiagramm Weltkarte", skills:["klimadia","satellit"], heft:"he-klimazonen"},
   {id:"passat", lb:3, typ:"ab", datum:"2026-11-19", min:90,
    titel:"Passatzirkulation und Zenitalregen",
    text:"Warum regnet es in den Tropen, wenn die Sonne im Zenit steht? Modell mit Monatsregler, Animationen und Klimadiagrammen.",
-   url:"2026-11-19_passatzirkulation-zenitalregen_10a.html", tags:"Passat ITC Zenitalregen Corioliskraft Hadley Kisangani Tombouctou", skills:["klimadia","diagr"]},
+   url:"2026-11-19_passatzirkulation-zenitalregen_10a.html", tags:"Passat ITC Zenitalregen Corioliskraft Hadley Kisangani Tombouctou", skills:["klimadia","diagr"], heft:"he-passat"},
   {id:"tropen-flug", lb:3, typ:"info", datum:"2026-12-03", min:null,
    titel:"Die Tropen: ein Flug vom Regenwald in die Wüste",
    text:"Virtueller Flug mit echten Fotos, Zenitständen, Klimadiagrammen und Merktabelle – ideal zum Wiederholen.",
@@ -353,7 +362,7 @@ var MATERIAL = [
   {id:"partnerarbeit", lb:3, typ:"pa", datum:"2026-12-03", min:60,
    titel:"Leben und Wirtschaften in Regenwald und Trockenraum",
    text:"Ihr werdet Experten für Regenwald oder Wüste, schickt euch eure Ergebnisse und vergleicht die Nutzungsformen.",
-   url:"geo10-lb3-partnerarbeit-regenwald-trockenraum.html", tags:"Landwechselwirtschaft Shifting Cultivation Oase Foggara Khettara Dattelpalme Verwundbarkeit", skills:["block","diagr"]}
+   url:"geo10-lb3-partnerarbeit-regenwald-trockenraum.html", tags:"Landwechselwirtschaft Shifting Cultivation Oase Foggara Khettara Dattelpalme Verwundbarkeit", skills:["block","diagr"], heft:"he-partnerarbeit"}
 ];
 
 var TYPEN = {
@@ -390,6 +399,7 @@ var ICONS = {
   function matVon(nr){ return MATERIAL.filter(function(m){ return m.lb===nr; }).sort(function(a,b){ return a.datum<b.datum?-1:1; }); }
 
   $('#standChip').textContent = 'Stand: ' + dt(STAND);
+  $('#skriptLeiste').href = BASIS + SKRIPT;
 
   /* ---------- Hier sind wir ---------- */
   var akt = LB.filter(function(l){ return l.status==='aktuell'; })[0] || LB[0];
@@ -399,7 +409,8 @@ var ICONS = {
     + '<div class="lbname"><span class="lbnr">LB ' + akt.nr + '</span>' + esc(akt.titel) + '</div>'
     + '<p>' + aktMat.length + ' Materialien bisher · ' + esc(akt.std) + ' laut Lehrplan</p>'
     + '<a class="btn" href="#lb' + akt.nr + '">Zum Lernbereich ↓</a> '
-    + (letztes ? '<a class="btn hell" href="' + esc(link(letztes)) + '" target="_blank" rel="noopener">Neuestes öffnen ↗</a>' : '');
+    + (letztes ? '<a class="btn hell" href="' + esc(link(letztes)) + '" target="_blank" rel="noopener">Neuestes öffnen ↗</a> ' : '')
+    + '<a class="btn skriptbtn" href="' + esc(BASIS + SKRIPT) + '" target="_blank" rel="noopener">📖 Skript: alle Hefteinträge</a>';
 
   /* ---------- Zuletzt dazugekommen ---------- */
   var neueste = MATERIAL.slice().sort(function(a,b){ return a.datum<b.datum?1:-1; }).slice(0,3);
@@ -475,6 +486,7 @@ var ICONS = {
       + '<div class="meta"><span>📅 ' + dt(m.datum) + '</span>' + (m.min ? '<span>⏱ ca. ' + m.min + ' min</span>' : '') + '</div>'
       + '<div class="mk-fuss">'
       + (url ? '<a class="oeffnen" href="' + esc(url) + '" target="_blank" rel="noopener">Öffnen ↗</a>' : '<span class="offline">📁 ' + esc(m.ort || 'im Klassen-Team') + '</span>')
+      + (m.heft ? '<a class="heftbtn" href="' + esc(BASIS + SKRIPT + '#' + m.heft) + '" target="_blank" rel="noopener" title="Hefteintrag zum Lernen">📝 Hefteintrag</a>' : '')
       + '<label class="erl"><input type="checkbox" data-done="' + m.id + '"' + (S.done[m.id] ? ' checked' : '') + '> erledigt</label>'
       + '</div></article>';
   }
