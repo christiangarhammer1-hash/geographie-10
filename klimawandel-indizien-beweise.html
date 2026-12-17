@@ -512,7 +512,7 @@ var touch=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='M
 if(inF){fs.textContent='⛶ Großansicht';fs.addEventListener('click',function(){var w=null;try{w=window.open(location.href,'_blank')}catch(e){}if(!w)fs.textContent='Pop-up erlauben'})}
 else if(can&&!touch)fs.addEventListener('click',function(){try{(document.fullscreenElement||document.webkitFullscreenElement)?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(de.requestFullscreen||de.webkitRequestFullscreen).call(de)}catch(e){}});
 else fs.hidden=true;
-$('#zurKarte').href='https://christiangarhammer1-hash.github.io/geographie-10/lernlandkarte.html';
+$('#zurKarte').setAttribute('href','https://christiangarhammer1-hash.github.io/geographie-10/lernlandkarte.html');
 $('#printBtn').addEventListener('click',function(){window.print()});
 })();
 </script>
